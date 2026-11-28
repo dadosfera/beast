@@ -1,0 +1,108 @@
+/* Shared geometry for URL navigation, disclosure, toggles and momentary commands. */
+.beast-controls, .beast-control-group, .beast-milestones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+.beast-controls { gap: var(--space-4); }
+.beast-control {
+  appearance: none;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-block-size: var(--space-10);
+  padding: var(--button-small-padding);
+  border: var(--card-border-width) solid var(--border-basic-color-4);
+  border-radius: var(--button-rectangle-border-radius);
+  background: var(--background-basic-color-1);
+  color: var(--text-basic-color);
+  font: var(--text-button-font-weight) var(--text-button-small-font-size)/var(--text-button-small-line-height) var(--font-family-primary);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-instant) var(--motion-ease-state);
+}
+.beast-control small { font-size: var(--text-caption-font-size); font-weight: var(--text-caption-font-weight); }
+.beast-control:hover { background: var(--color-primary-100); color: var(--color-primary-900); }
+.beast-control:is([aria-current="page"], [aria-pressed="true"], [aria-expanded="true"]) {
+  background: var(--color-primary-default); border-color: var(--color-primary-default); color: var(--text-control-color);
+}
+.beast-control:active { background: var(--color-primary-active); color: var(--text-control-color); }
+.beast-control:focus-visible { outline: 2px solid var(--color-primary-500); outline-offset: 2px; }
+.beast-control:disabled { background: var(--background-basic-color-2); color: var(--text-disabled-color); cursor: default; }
+
+.beast-milestones { list-style: none; margin: 0; padding: 0; gap: 0; }
+.beast-milestones li { position: relative; flex: 1 1 auto; text-align: center; padding-block-start: var(--space-4); }
+.beast-milestones li::before {
+  content: ''; position: absolute; inset: var(--space-1) 0 auto; height: var(--space-1);
+  background: linear-gradient(to right, var(--color-primary-300), var(--color-primary-500));
+}
+.beast-milestones li::after {
+  content: ''; position: absolute; inset-block-start: 0; inset-inline-start: 50%;
+  width: var(--space-3); height: var(--space-3); translate: -50% 0;
+  border-radius: 50%; background: var(--color-primary-500);
+}
+.beast-milestones [data-current]::after { background: var(--color-warning-500); }
+.beast-flow { --motion-scene-gap: calc(var(--motion-duration-draw) + var(--motion-duration-enter)); display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.beast-flow-node { min-width: 0; overflow-wrap: anywhere; padding: var(--space-3); border: var(--card-border-width) solid var(--card-border-color); border-radius: var(--card-border-radius); }
+.beast-connector { width: var(--space-10); color: var(--color-primary-default); flex-shrink: 0; }
+.beast-connector path { fill: none; stroke: currentColor; stroke-width: 2; }
+@media (max-width: 36rem) {
+  .beast-flow { flex-direction: column; align-items: stretch; }
+  .beast-connector { align-self: center; rotate: 90deg; margin-block: var(--space-3); }
+}
+@keyframes beast-collect { from { opacity: 0; transform: translateX(calc(-1 * var(--motion-distance-x))); } 30% { opacity: 1; } to { opacity: 0; transform: scale(.6); } }
+@keyframes beast-scan { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.beast-collect { display: inline-block; animation: beast-collect var(--motion-duration-march) var(--motion-ease-standard) infinite; }
+.beast-scan { transform-origin: left; animation: beast-scan var(--motion-duration-draw) var(--motion-ease-standard) alternate infinite; }
+.motion-stage.is-stepped .beast-flow { --motion-scene-gap: 0s; }
+.motion-stage.is-held :is(.beast-collect, .beast-scan),
+.motion-stage.is-stepped [hidden] { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .beast-control { transition: none; }
+  .beast-collect, .beast-scan { animation: none; }
+}
+
+/* Apply these treatments to decorative layers, keeping labels stationary. */
+.beast-highlight { position: relative; overflow: hidden; isolation: isolate; }
+.beast-highlight::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, var(--color-primary-transparent-200) 50%, transparent 65%);
+  animation: beast-sweep var(--motion-duration-float) ease-in-out infinite;
+}
+@keyframes beast-sweep { from { translate: -100% 0; } 65%, to { translate: 100% 0; } }
+.beast-overlay { display: grid; }
+.beast-overlay > * { grid-area: 1 / 1; }
+.beast-overlay > [hidden] { display: none; }
+.beast-media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--space-3); }
+.beast-media-grid > * { min-width: 0; }
+.beast-controls[data-pinned] { position: sticky; top: 0; z-index: 1; background: var(--background-basic-color-1); }
+@media (prefers-reduced-motion: reduce) { .beast-highlight::after { animation: none; display: none; } }
+.beast-evidence { display: grid; gap: var(--space-3); }
+.beast-processor {
+  position: relative; justify-self: end; border: var(--card-border-width) solid var(--color-primary-500);
+  padding: var(--button-small-padding); border-radius: var(--card-border-radius);
+}
+.beast-processor i { position: absolute; left: 50%; top: 50%; width: var(--space-3); height: var(--space-4);
+  background: var(--color-primary-500); opacity: 0; pointer-events: none; }
+@keyframes beast-transfer {
+  from { transform: translate(var(--collect-x), var(--collect-y)); opacity: 0; }
+  15%, 80% { opacity: 1; }
+  to { transform: translate(0, 0) scale(.65); opacity: 0; }
+}
+@keyframes beast-process {
+  from { box-shadow: 0 0 0 0 var(--motion-pulse-color); }
+  to { box-shadow: 0 0 0 var(--motion-pulse-spread) transparent; }
+}
+.beast-evidence[data-phase="collect"] .beast-processor i { animation: beast-transfer var(--motion-duration-draw) var(--motion-ease-standard); }
+.beast-evidence[data-phase="process"] .beast-processor { animation: beast-process var(--motion-duration-grow) ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .beast-evidence[data-phase] .beast-processor, .beast-evidence[data-phase] .beast-processor i { animation: none; }
+}
+/* Optional treatments for masked entrances and layered diagrams. Place on artwork only. */
+@keyframes beast-unveil { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+.beast-unveil { animation: beast-unveil var(--motion-duration-draw) var(--motion-ease-enter) backwards; }
+.beast-contour { fill: none; stroke: currentColor; stroke-width: 2; }
+@media (prefers-reduced-motion: reduce) { .beast-unveil { animation: none; } }

@@ -151,3 +151,7 @@ Sass (`_default.scss`, `_mapping.scss`) não foi alterado.
 Uma aplicação só recebe estes tokens quando atualiza o pacote ou a cópia local que utiliza;
 veja [Governança da marca](https://github.com/dadosfera/beast/blob/integration/luis-martins/docs/articles/design-system/brand-governance.md).
 No PR de adoção, registre a origem (release ou SHA), as telas verificadas e a versão de retorno.
+
+Para controles de visão, notas, timeline e diagramas com setas por etapa,
+consulte os [contratos de consumo e exemplo React](../../../packages/react/components/presentation/Presentation.prompt.md)
+e a [galeria interativa](../../../packages/design-system/guidelines/presentation.html).

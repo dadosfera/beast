@@ -1,0 +1,59 @@
+<!-- @dsCard group="Motion" viewport="760x640" name="Controles, linha do tempo e processamento" subtitle="Navegação por visão, comandos de apresentação e fluxo em etapas" -->
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Padrões de apresentação</title><link rel="stylesheet" href="../styles.css">
+<script crossorigin="anonymous" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script crossorigin="anonymous" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script src="../_ds_bundle.js"></script>
+<style>
+main { max-width: 58rem; margin: auto; padding: var(--space-4); }
+main > * + * { margin-block-start: var(--space-5); }
+.beast-flow { padding-block: var(--space-4); }
+.beast-scan { background: var(--color-primary-default); height: var(--space-1); }
+</style></head><body><main id="root"></main><script>
+const h = React.createElement;
+const { PresentationControl: Control, EvidenceCollector, StageFlow, MotionStage, OverlaySequence, PresenterNotes, Card, CardBody } = window.BeastDadosferaDesignSystem_d7d0ae;
+const views = [['internal','Interna','Contexto'], ['external','Externa','Padrão'], ['partners','Externa','Parceiros']];
+const milestones = [{ id: 'a', label: 'Origem' }, { id: 'b', label: 'Piloto' }, { id: 'c', label: 'Atual', current: true }];
+function App() {
+  const [notes, setNotes] = React.useState(false);
+  const [pinned, setPinned] = React.useState(false);
+  const [stepped, setStepped] = React.useState(true);
+  const view = new URLSearchParams(location.search).get('view');
+  const active = views.some(([id]) => id === view) ? view : 'external';
+  const stages = [
+    {id:'input', content:h(React.Fragment,null,'Coleta ',h('span',{className:'beast-collect','aria-hidden':true},'▤'))},
+    {id:'process', content:h(React.Fragment,null,'Processamento',h('div',{className:'beast-scan','aria-hidden':true}))},
+    {id:'output', fork:true, content:h('div', {className:'beast-media-grid'}, h('span',null,'Resumo'), h('span',null,'Detalhes'))}
+  ];
+  return h(React.Fragment,null,
+    h('header',{className:'beast-controls','data-pinned':pinned ? '' : undefined},
+      h('nav',{className:'beast-control-group','aria-label':'Visão'},views.map(([id,label,detail]) =>
+        h(Control,{key:id,href:'?view='+id,'aria-current':active===id?'page':undefined},label,h('small',null,detail)))),
+      h('div',{className:'beast-control-group',role:'group','aria-label':'Comandos'},
+        h(Control,{'aria-pressed':stepped,onClick:()=>setStepped(!stepped)},'Etapas'),
+        h(Control,{'aria-expanded':notes,'aria-controls':'notes',onClick:()=>setNotes(!notes)},'Notas'),
+        h(Control,{disabled:!document.fullscreenEnabled,onClick:()=>document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()},'Tela cheia'),
+        h(Control,{'aria-pressed':pinned,onClick:()=>setPinned(!pinned)},'Fixar'))),
+    h(PresenterNotes,{id:'notes',open:notes,title:'Notas da apresentação',clocks:[{id:'sample',label:'Exemplo de tempo',elapsed:12,limit:30}]},'Apresente a origem antes das saídas.'),
+    h('h2',null,'Marcos'),
+    h(EvidenceCollector,{label:'Histórico',target:'Analisador',items:milestones.map(item=>({...item,
+      content:h(Card,null,h(CardBody,null,{a:'Primeiro registro',b:'Amostra processada',c:'Resultados disponíveis'}[item.id]))}))}),
+    h('h2',null,'Fluxo'),
+    h(MotionStage,{mode:stepped?'scenes':'all', scenes:3,'aria-label':'Fluxo por etapas'}, api =>
+      h(React.Fragment,null,
+        h(StageFlow,{label:'Origem e destinos',stages}),
+        h('div',{className:'beast-control-group'},
+          h(Control,{disabled:api.atStart,onClick:api.previous},'Anterior'),
+          h(Control,{disabled:api.atEnd,onClick:api.next},'Próxima'),
+          h(Control,{onClick:api.replay},'Repetir')))),
+    h('h2',null,'Camadas e contornos'),
+    h('div',{className:'beast-media-grid'},
+      h('div',{className:'beast-flow-node beast-highlight'},'Destaque'),
+      h(OverlaySequence,{label:'Áreas',intervalMs:4500,frames:[
+        ['Área A','M8 32 L18 7 L77 4 L110 25 L68 36 Z'], ['Área B','M10 6 L90 8 L76 33 L4 25 Z']
+      ].map(([label,d])=>({id:label,label,content:h('svg',{viewBox:'0 0 120 40',height:40,'aria-label':label,role:'img'},
+        h('path',{className:'beast-contour motion motion-draw',pathLength:1,d}))}))}),
+      h('div',{className:'beast-flow-node beast-unveil'},'Revelação por máscara')));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script></body></html>

@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"BeastDadosferaDesignSystem_d7d0ae","components":[{"name":"Badge","sourcePath":"components/core/Badge.jsx"},{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"ButtonGroup","sourcePath":"components/core/ButtonGroup.jsx"},{"name":"Icon","sourcePath":"components/core/Icon.jsx"},{"name":"ProgressBar","sourcePath":"components/core/ProgressBar.jsx"},{"name":"Spinner","sourcePath":"components/core/Spinner.jsx"},{"name":"Tag","sourcePath":"components/core/Tag.jsx"},{"name":"TagList","sourcePath":"components/core/Tag.jsx"},{"name":"User","sourcePath":"components/core/User.jsx"},{"name":"Chat","sourcePath":"components/extra/Chat.jsx"},{"name":"ChatMessage","sourcePath":"components/extra/Chat.jsx"},{"name":"Pagination","sourcePath":"components/extra/Pagination.jsx"},{"name":"Search","sourcePath":"components/extra/Search.jsx"},{"name":"TreeGrid","sourcePath":"components/extra/TreeGrid.jsx"},{"name":"Autocomplete","sourcePath":"components/forms/Autocomplete.jsx"},{"name":"Calendar","sourcePath":"components/forms/Calendar.jsx"},{"name":"CalendarRange","sourcePath":"components/forms/Calendar.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"Datepicker","sourcePath":"components/forms/Datepicker.jsx"},{"name":"Rangepicker","sourcePath":"components/forms/Datepicker.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"Radio","sourcePath":"components/forms/Radio.jsx"},{"name":"RadioGroup","sourcePath":"components/forms/Radio.jsx"},{"name":"OptionList","sourcePath":"components/forms/Select.jsx"},{"name":"Select","sourcePath":"components/forms/Select.jsx"},{"name":"TimePicker","sourcePath":"components/forms/TimePicker.jsx"},{"name":"Toggle","sourcePath":"components/forms/Toggle.jsx"},{"name":"Accordion","sourcePath":"components/layout/Accordion.jsx"},{"name":"Actions","sourcePath":"components/layout/Actions.jsx"},{"name":"Card","sourcePath":"components/layout/Card.jsx"},{"name":"CardHeader","sourcePath":"components/layout/Card.jsx"},{"name":"CardBody","sourcePath":"components/layout/Card.jsx"},{"name":"CardFooter","sourcePath":"components/layout/Card.jsx"},{"name":"FlipCard","sourcePath":"components/layout/Card.jsx"},{"name":"RevealCard","sourcePath":"components/layout/Card.jsx"},{"name":"Layout","sourcePath":"components/layout/Layout.jsx"},{"name":"LayoutHeader","sourcePath":"components/layout/Layout.jsx"},{"name":"LayoutBody","sourcePath":"components/layout/Layout.jsx"},{"name":"LayoutColumn","sourcePath":"components/layout/Layout.jsx"},{"name":"LayoutFooter","sourcePath":"components/layout/Layout.jsx"},{"name":"List","sourcePath":"components/layout/List.jsx"},{"name":"ListItem","sourcePath":"components/layout/List.jsx"},{"name":"Menu","sourcePath":"components/layout/Menu.jsx"},{"name":"Sidebar","sourcePath":"components/layout/Sidebar.jsx"},{"name":"Stepper","sourcePath":"components/layout/Stepper.jsx"},{"name":"Tabset","sourcePath":"components/layout/Tabset.jsx"},{"name":"RouteTabset","sourcePath":"components/layout/Tabset.jsx"},{"name":"Deck","sourcePath":"components/motion/Deck.jsx"},{"name":"Slide","sourcePath":"components/motion/Deck.jsx"},{"name":"DeckNav","sourcePath":"components/motion/Deck.jsx"},{"name":"Reveal","sourcePath":"components/motion/Motion.jsx"},{"name":"Stagger","sourcePath":"components/motion/Motion.jsx"},{"name":"MotionStage","sourcePath":"components/motion/MotionStage.jsx"},{"name":"Scene","sourcePath":"components/motion/MotionStage.jsx"},{"name":"Alert","sourcePath":"components/overlays/Alert.jsx"},{"name":"ContextMenu","sourcePath":"components/overlays/ContextMenu.jsx"},{"name":"Dialog","sourcePath":"components/overlays/Dialog.jsx"},{"name":"Popover","sourcePath":"components/overlays/Popover.jsx"},{"name":"Toast","sourcePath":"components/overlays/Toast.jsx"},{"name":"ToastContainer","sourcePath":"components/overlays/Toast.jsx"},{"name":"Tooltip","sourcePath":"components/overlays/Tooltip.jsx"},{"name":"Window","sourcePath":"components/overlays/Window.jsx"}],"sourceHashes":{"assets/icons/custom-icons.js":"1bcb45c5d148","components/core/Badge.jsx":"aee73d644a5f","components/core/Button.jsx":"601c2c7fe999","components/core/ButtonGroup.jsx":"f18cd90dff19","components/core/Icon.jsx":"ed0e3503c9eb","components/core/ProgressBar.jsx":"c840c47cea6b","components/core/Spinner.jsx":"20c11d2c2c26","components/core/Tag.jsx":"d2b1f2098107","components/core/User.jsx":"2050468ba433","components/extra/Chat.jsx":"a9043ee81281","components/extra/Pagination.jsx":"1c06ba93b73e","components/extra/Search.jsx":"f176847c890c","components/extra/TreeGrid.jsx":"ebc5b5142090","components/forms/Autocomplete.jsx":"124acc91960a","components/forms/Calendar.jsx":"7414a4973334","components/forms/Checkbox.jsx":"4fef8b6a97b8","components/forms/Datepicker.jsx":"1bb158980db0","components/forms/Input.jsx":"0215878fa4c0","components/forms/Radio.jsx":"71b6b5373b47","components/forms/Select.jsx":"ef8b92be7f6e","components/forms/TimePicker.jsx":"23ac23f2611a","components/forms/Toggle.jsx":"19a6675786b2","components/layout/Accordion.jsx":"5c855cd93287","components/layout/Actions.jsx":"b4efd19fc714","components/layout/Card.jsx":"b97f2c11485d","components/layout/Layout.jsx":"61eadc7d5573","components/layout/List.jsx":"a6cf594844f0","components/layout/Menu.jsx":"e68c28cad564","components/layout/Sidebar.jsx":"bab5089f2162","components/layout/Stepper.jsx":"f4ddb8524a26","components/layout/Tabset.jsx":"303570ff1528","components/motion/Deck.jsx":"90a1e702acf8","components/motion/Motion.jsx":"516d486b387b","components/motion/MotionStage.jsx":"c3e06d43fe35","components/overlays/Alert.jsx":"e018f0fc32df","components/overlays/ContextMenu.jsx":"9c516ad64f25","components/overlays/Dialog.jsx":"13b0a3671bf7","components/overlays/Popover.jsx":"f176bb9e1e6d","components/overlays/Toast.jsx":"69045f564112","components/overlays/Tooltip.jsx":"8c487efbefc4","components/overlays/Window.jsx":"8491dbec2595","ui_kits/beast-docs/DocsPage.jsx":"0c5f4af0462a","ui_kits/beast-docs/Home.jsx":"b7860798bdf8","ui_kits/beast-docs/Shared.jsx":"b782cccaee0b","ui_kits/platform-shell/Shell.jsx":"214bdb31968a"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":4,"namespace":"BeastDadosferaDesignSystem_d7d0ae","components":[{"name":"Badge","sourcePath":"components/core/Badge.jsx"},{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"ButtonGroup","sourcePath":"components/core/ButtonGroup.jsx"},{"name":"Icon","sourcePath":"components/core/Icon.jsx"},{"name":"ProgressBar","sourcePath":"components/core/ProgressBar.jsx"},{"name":"Spinner","sourcePath":"components/core/Spinner.jsx"},{"name":"Tag","sourcePath":"components/core/Tag.jsx"},{"name":"TagList","sourcePath":"components/core/Tag.jsx"},{"name":"User","sourcePath":"components/core/User.jsx"},{"name":"Chat","sourcePath":"components/extra/Chat.jsx"},{"name":"ChatMessage","sourcePath":"components/extra/Chat.jsx"},{"name":"Pagination","sourcePath":"components/extra/Pagination.jsx"},{"name":"Search","sourcePath":"components/extra/Search.jsx"},{"name":"TreeGrid","sourcePath":"components/extra/TreeGrid.jsx"},{"name":"Autocomplete","sourcePath":"components/forms/Autocomplete.jsx"},{"name":"Calendar","sourcePath":"components/forms/Calendar.jsx"},{"name":"CalendarRange","sourcePath":"components/forms/Calendar.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"Datepicker","sourcePath":"components/forms/Datepicker.jsx"},{"name":"Rangepicker","sourcePath":"components/forms/Datepicker.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"Radio","sourcePath":"components/forms/Radio.jsx"},{"name":"RadioGroup","sourcePath":"components/forms/Radio.jsx"},{"name":"OptionList","sourcePath":"components/forms/Select.jsx"},{"name":"Select","sourcePath":"components/forms/Select.jsx"},{"name":"TimePicker","sourcePath":"components/forms/TimePicker.jsx"},{"name":"Toggle","sourcePath":"components/forms/Toggle.jsx"},{"name":"Accordion","sourcePath":"components/layout/Accordion.jsx"},{"name":"Actions","sourcePath":"components/layout/Actions.jsx"},{"name":"Card","sourcePath":"components/layout/Card.jsx"},{"name":"CardHeader","sourcePath":"components/layout/Card.jsx"},{"name":"CardBody","sourcePath":"components/layout/Card.jsx"},{"name":"CardFooter","sourcePath":"components/layout/Card.jsx"},{"name":"FlipCard","sourcePath":"components/layout/Card.jsx"},{"name":"RevealCard","sourcePath":"components/layout/Card.jsx"},{"name":"Layout","sourcePath":"components/layout/Layout.jsx"},{"name":"LayoutHeader","sourcePath":"components/layout/Layout.jsx"},{"name":"LayoutBody","sourcePath":"components/layout/Layout.jsx"},{"name":"LayoutColumn","sourcePath":"components/layout/Layout.jsx"},{"name":"LayoutFooter","sourcePath":"components/layout/Layout.jsx"},{"name":"List","sourcePath":"components/layout/List.jsx"},{"name":"ListItem","sourcePath":"components/layout/List.jsx"},{"name":"Menu","sourcePath":"components/layout/Menu.jsx"},{"name":"Sidebar","sourcePath":"components/layout/Sidebar.jsx"},{"name":"Stepper","sourcePath":"components/layout/Stepper.jsx"},{"name":"Tabset","sourcePath":"components/layout/Tabset.jsx"},{"name":"RouteTabset","sourcePath":"components/layout/Tabset.jsx"},{"name":"Deck","sourcePath":"components/motion/Deck.jsx"},{"name":"Slide","sourcePath":"components/motion/Deck.jsx"},{"name":"DeckNav","sourcePath":"components/motion/Deck.jsx"},{"name":"Reveal","sourcePath":"components/motion/Motion.jsx"},{"name":"Stagger","sourcePath":"components/motion/Motion.jsx"},{"name":"MotionStage","sourcePath":"components/motion/MotionStage.jsx"},{"name":"Scene","sourcePath":"components/motion/MotionStage.jsx"},{"name":"Alert","sourcePath":"components/overlays/Alert.jsx"},{"name":"ContextMenu","sourcePath":"components/overlays/ContextMenu.jsx"},{"name":"Dialog","sourcePath":"components/overlays/Dialog.jsx"},{"name":"Popover","sourcePath":"components/overlays/Popover.jsx"},{"name":"Toast","sourcePath":"components/overlays/Toast.jsx"},{"name":"ToastContainer","sourcePath":"components/overlays/Toast.jsx"},{"name":"Tooltip","sourcePath":"components/overlays/Tooltip.jsx"},{"name":"Window","sourcePath":"components/overlays/Window.jsx"},{"name":"PresentationControl","sourcePath":"components/presentation/Presentation.jsx"},{"name":"MilestoneTimeline","sourcePath":"components/presentation/Presentation.jsx"},{"name":"FlowConnector","sourcePath":"components/presentation/Presentation.jsx"},{"name":"StageFlow","sourcePath":"components/presentation/Presentation.jsx"},{"name":"EvidenceCollector","sourcePath":"components/presentation/Presentation.jsx"},{"name":"PresenterNotes","sourcePath":"components/presentation/Presentation.jsx"},{"name":"OverlaySequence","sourcePath":"components/presentation/Presentation.jsx"}],"sourceHashes":{"assets/icons/custom-icons.js":"1bcb45c5d148","components/core/Badge.jsx":"aee73d644a5f","components/core/Button.jsx":"601c2c7fe999","components/core/ButtonGroup.jsx":"f18cd90dff19","components/core/Icon.jsx":"ed0e3503c9eb","components/core/ProgressBar.jsx":"c840c47cea6b","components/core/Spinner.jsx":"20c11d2c2c26","components/core/Tag.jsx":"d2b1f2098107","components/core/User.jsx":"2050468ba433","components/extra/Chat.jsx":"a9043ee81281","components/extra/Pagination.jsx":"1c06ba93b73e","components/extra/Search.jsx":"f176847c890c","components/extra/TreeGrid.jsx":"ebc5b5142090","components/forms/Autocomplete.jsx":"124acc91960a","components/forms/Calendar.jsx":"7414a4973334","components/forms/Checkbox.jsx":"4fef8b6a97b8","components/forms/Datepicker.jsx":"1bb158980db0","components/forms/Input.jsx":"0215878fa4c0","components/forms/Radio.jsx":"71b6b5373b47","components/forms/Select.jsx":"ef8b92be7f6e","components/forms/TimePicker.jsx":"23ac23f2611a","components/forms/Toggle.jsx":"19a6675786b2","components/layout/Accordion.jsx":"5c855cd93287","components/layout/Actions.jsx":"b4efd19fc714","components/layout/Card.jsx":"b97f2c11485d","components/layout/Layout.jsx":"61eadc7d5573","components/layout/List.jsx":"a6cf594844f0","components/layout/Menu.jsx":"e68c28cad564","components/layout/Sidebar.jsx":"bab5089f2162","components/layout/Stepper.jsx":"f4ddb8524a26","components/layout/Tabset.jsx":"303570ff1528","components/motion/Deck.jsx":"90a1e702acf8","components/motion/Motion.jsx":"516d486b387b","components/motion/MotionStage.jsx":"c3e06d43fe35","components/overlays/Alert.jsx":"e018f0fc32df","components/overlays/ContextMenu.jsx":"9c516ad64f25","components/overlays/Dialog.jsx":"13b0a3671bf7","components/overlays/Popover.jsx":"f176bb9e1e6d","components/overlays/Toast.jsx":"69045f564112","components/overlays/Tooltip.jsx":"8c487efbefc4","components/overlays/Window.jsx":"8491dbec2595","components/presentation/Presentation.jsx":"9a636a2c3879","ui_kits/beast-docs/DocsPage.jsx":"0c5f4af0462a","ui_kits/beast-docs/Home.jsx":"b7860798bdf8","ui_kits/beast-docs/Shared.jsx":"b782cccaee0b","ui_kits/platform-shell/Shell.jsx":"214bdb31968a"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -5041,6 +5041,255 @@ function Window({
 Object.assign(__ds_scope, { Window });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/overlays/Window.jsx", error: String((e && e.message) || e) }); }
 
+// components/presentation/Presentation.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+const {
+  useState,
+  useEffect,
+  useRef
+} = React;
+function PresentationControl({
+  href,
+  children,
+  className = '',
+  ...props
+}) {
+  const classes = ['beast-control', className].filter(Boolean).join(' ');
+  if (href !== undefined) return /*#__PURE__*/React.createElement("a", _extends({
+    href: href,
+    className: classes
+  }, props), children);
+  return /*#__PURE__*/React.createElement("button", _extends({
+    type: "button",
+    className: classes
+  }, props), children);
+}
+function MilestoneTimeline({
+  items,
+  value,
+  onChange,
+  label
+}) {
+  function navigate(event) {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    const buttons = Array.from(event.currentTarget.querySelectorAll('button'));
+    const index = buttons.indexOf(event.target);
+    if (index < 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + items.length) % items.length;
+    onChange(items[next].id);
+    buttons[next].focus();
+  }
+  return /*#__PURE__*/React.createElement("ol", {
+    onKeyDown: navigate,
+    className: "beast-milestones",
+    "aria-label": label
+  }, items.map(item => /*#__PURE__*/React.createElement("li", {
+    key: item.id,
+    "data-current": item.current || undefined
+  }, /*#__PURE__*/React.createElement(PresentationControl, {
+    "aria-current": item.current ? 'date' : undefined,
+    "aria-pressed": item.id === value,
+    onClick: () => onChange(item.id)
+  }, item.label))));
+}
+function FlowConnector({
+  fork = false
+}) {
+  const route = fork ? 'M1 12 H18 Q22 12 25 8 L32 3 H39 M34 1 L39 3 L36 7 M18 12 Q22 12 25 16 L32 21 H39 M34 17 L39 21 L35 23' : 'M1 12 H39 M33 6 L39 12 L33 18';
+  return /*#__PURE__*/React.createElement("svg", {
+    className: "beast-connector",
+    "aria-hidden": "true",
+    viewBox: "0 0 42 24"
+  }, /*#__PURE__*/React.createElement("path", {
+    className: "motion motion-draw",
+    pathLength: "1",
+    d: route
+  }));
+}
+
+// Each destination owns its incoming arrow. The first frame contains only the source.
+// Within the newly revealed scene the arrow finishes drawing before the node enters.
+function StageFlow({
+  stages,
+  label
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    className: "beast-flow",
+    role: "group",
+    "aria-label": label
+  }, stages.map((stage, index) => /*#__PURE__*/React.createElement(__ds_scope.Scene, {
+    as: "div",
+    key: stage.id,
+    index: index + 1,
+    style: {
+      display: 'contents',
+      '--motion-scene-index': Math.max(0, index - 1)
+    }
+  }, index > 0 && /*#__PURE__*/React.createElement(FlowConnector, {
+    fork: stage.fork
+  }), /*#__PURE__*/React.createElement(__ds_scope.Reveal, {
+    variant: index ? 'fade' : 'none',
+    className: "beast-flow-node",
+    style: index ? {
+      animationDelay: 'calc(var(--motion-delay) + var(--motion-duration-draw))'
+    } : undefined
+  }, stage.content))));
+}
+
+// Keep the animation tied to the selected marker across wrapping and viewport changes.
+// Timings come from CSS animations. Cancelling the effect cancels both phases.
+function EvidenceCollector({
+  items,
+  label,
+  target,
+  active = true,
+  autoAdvance = false
+}) {
+  const [selected, setSelected] = useState(items[0]?.id);
+  const [pinned, setPinned] = useState(false);
+  const [cycle, setCycle] = useState(0);
+  const root = useRef(null);
+  const current = items.find(item => item.id === selected) || items[0];
+  const currentId = current?.id;
+  const nextId = items.length ? items[(items.indexOf(current) + 1) % items.length].id : undefined;
+  useEffect(() => {
+    if (!active || !currentId) return;
+    const element = root.current;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function layout() {
+      element.removeAttribute('data-phase');
+      if (preference.matches) return;
+      const marker = element.querySelector('[aria-pressed="true"]').getBoundingClientRect();
+      const core = element.querySelector('.beast-processor').getBoundingClientRect();
+      element.style.setProperty('--collect-x', marker.left + marker.width / 2 - core.left - core.width / 2 + 'px');
+      element.style.setProperty('--collect-y', marker.top + marker.height / 2 - core.top - core.height / 2 + 'px');
+      // Commit the resting frame before replay, including a second click on the same marker.
+      element.getBoundingClientRect();
+      element.dataset.phase = 'collect';
+    }
+    function advance(event) {
+      if (event.animationName === 'beast-transfer') element.dataset.phase = 'process';
+      if (event.animationName === 'beast-process') {
+        element.dataset.phase = 'ready';
+        if (autoAdvance && !pinned && nextId !== currentId) setSelected(nextId);
+      }
+    }
+    const observer = new ResizeObserver(layout);
+    observer.observe(element);
+    preference.addEventListener('change', layout);
+    element.addEventListener('animationend', advance);
+    layout();
+    return () => {
+      observer.disconnect();
+      preference.removeEventListener('change', layout);
+      element.removeEventListener('animationend', advance);
+      element.removeAttribute('data-phase');
+    };
+  }, [active, currentId, nextId, autoAdvance, pinned, cycle]);
+  const choose = id => {
+    setPinned(true);
+    setSelected(id);
+    setCycle(value => value + 1);
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    ref: root,
+    className: "beast-evidence"
+  }, /*#__PURE__*/React.createElement(MilestoneTimeline, {
+    items: items,
+    label: label,
+    value: currentId,
+    onChange: choose
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "beast-processor"
+  }, /*#__PURE__*/React.createElement("i", {
+    "aria-hidden": "true"
+  }), target), /*#__PURE__*/React.createElement("div", {
+    className: "beast-overlay",
+    key: currentId
+  }, current?.content));
+}
+function PresenterNotes({
+  id,
+  open,
+  title,
+  children,
+  clocks = [],
+  controls
+}) {
+  return /*#__PURE__*/React.createElement("aside", {
+    id: id,
+    hidden: !open,
+    "aria-label": title
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "beast-media-grid"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "beast-flow-node"
+  }, /*#__PURE__*/React.createElement("strong", null, title), /*#__PURE__*/React.createElement("div", null, children)), /*#__PURE__*/React.createElement("div", {
+    className: "beast-flow-node"
+  }, clocks.map(clock => {
+    const seconds = Math.max(0, Math.floor(clock.elapsed));
+    const time = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+    return /*#__PURE__*/React.createElement("div", {
+      key: clock.id
+    }, /*#__PURE__*/React.createElement("span", null, clock.label, " "), /*#__PURE__*/React.createElement("time", {
+      dateTime: 'PT' + seconds + 'S'
+    }, time), clock.limit > 0 && /*#__PURE__*/React.createElement("progress", {
+      "aria-label": clock.label,
+      max: clock.limit,
+      value: Math.min(seconds, clock.limit)
+    }));
+  }), controls)));
+}
+function OverlaySequence({
+  frames,
+  label,
+  intervalMs,
+  active = true
+}) {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const selected = Math.min(index, frames.length - 1);
+  useEffect(() => {
+    if (!active || paused || frames.length < 2 || !(intervalMs > 0)) return;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer;
+    function schedule() {
+      clearInterval(timer);
+      if (!preference.matches) timer = setInterval(() => setIndex(value => (value + 1) % frames.length), intervalMs);
+    }
+    preference.addEventListener('change', schedule);
+    schedule();
+    return () => {
+      clearInterval(timer);
+      preference.removeEventListener('change', schedule);
+    };
+  }, [active, paused, frames.length, intervalMs]);
+  if (!frames.length) return null;
+  return /*#__PURE__*/React.createElement("div", {
+    role: "group",
+    "aria-label": label
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "beast-overlay"
+  }, frames.map((frame, i) => /*#__PURE__*/React.createElement("div", {
+    key: frame.id,
+    hidden: i !== selected
+  }, frame.content))), /*#__PURE__*/React.createElement("div", {
+    className: "beast-control-group"
+  }, frames.map((frame, i) => /*#__PURE__*/React.createElement(PresentationControl, {
+    key: frame.id,
+    "aria-pressed": i === selected,
+    onClick: () => {
+      setPaused(true);
+      setIndex(i);
+    }
+  }, frame.label))));
+}
+Object.assign(__ds_scope, { PresentationControl, MilestoneTimeline, FlowConnector, StageFlow, EvidenceCollector, PresenterNotes, OverlaySequence });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/presentation/Presentation.jsx", error: String((e && e.message) || e) }); }
+
 // ui_kits/beast-docs/DocsPage.jsx
 try { (() => {
 // Docs page: fixed header, 16rem sidebar with the Beast structure menu, content column of nb-cards (component demo + tabs), settings column (TOC). From docs/app/documentation + page.
@@ -6614,5 +6863,19 @@ __ds_ns.ToastContainer = __ds_scope.ToastContainer;
 __ds_ns.Tooltip = __ds_scope.Tooltip;
 
 __ds_ns.Window = __ds_scope.Window;
+
+__ds_ns.PresentationControl = __ds_scope.PresentationControl;
+
+__ds_ns.MilestoneTimeline = __ds_scope.MilestoneTimeline;
+
+__ds_ns.FlowConnector = __ds_scope.FlowConnector;
+
+__ds_ns.StageFlow = __ds_scope.StageFlow;
+
+__ds_ns.EvidenceCollector = __ds_scope.EvidenceCollector;
+
+__ds_ns.PresenterNotes = __ds_scope.PresenterNotes;
+
+__ds_ns.OverlaySequence = __ds_scope.OverlaySequence;
 
 })();
