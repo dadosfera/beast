@@ -96,9 +96,9 @@ test('automatic sequence, replay, and fullscreen are available from the gallery'
   await expect(page.locator('.beast-connector path').first()).toHaveCSS('animation-name','beast-draw');
   const full = page.getByRole('button',{name:'Tela cheia'});
   await full.click();
-  expect(await page.evaluate(()=>!!document.fullscreenElement)).toBe(true);
+  await expect.poll(()=>page.evaluate(()=>!!document.fullscreenElement)).toBe(true);
   await full.click();
-  expect(await page.evaluate(()=>!!document.fullscreenElement)).toBe(false);
+  await expect.poll(()=>page.evaluate(()=>!!document.fullscreenElement)).toBe(false);
 });
 
 test('layer selection hides inactive artwork and keeps manual control', async ({page}) => {
