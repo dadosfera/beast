@@ -116,3 +116,111 @@
   .motion,.motion-loop-pulse,.motion-loop-pulse-primary,.motion-loop-float,.motion-loop-march,.motion-loop-blink{animation:none!important}
   .motion-hover-lift,.motion-hover-tint,.motion-stage.is-stepped [class*="motion-scene-"]:not(.motion){transition:none!important}
 }
+
+/* Decorative dot field. Place an aria-hidden element inside a positioned container. */
+@property --beast-dot-radius {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 1px;
+}
+.motion-dot-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.motion-dot-field::before,
+.motion-dot-field::after {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  --beast-dot-radius: 1.5px;
+  --beast-dot-cloud-color: var(--beast-dot-cloud-first, rgba(74, 109, 210, .24));
+  /* Paint the cloud and its dots on the same layer so they travel together. */
+  background-image:
+    radial-gradient(circle, currentColor var(--beast-dot-radius), transparent calc(var(--beast-dot-radius) + .5px)),
+    radial-gradient(ellipse closest-side at center, var(--beast-dot-cloud-color), transparent 70%);
+  background-size: 36px 36px, 100% 100%;
+  /* The outer stop clips both paints to zero alpha for the rest of the layer. */
+  mask-image: radial-gradient(ellipse closest-side at center, black 12%, transparent 70%);
+}
+.motion-dot-field::after {
+  --beast-dot-cloud-color: var(--beast-dot-cloud-second, rgba(75, 190, 202, .22));
+  background-position: 18px 18px, center;
+}
+@keyframes beast-dot-breathe {
+  0%, 100% { --beast-dot-radius: 1px; }
+  50% { --beast-dot-radius: var(--beast-dot-max-radius, 3px); }
+}
+@keyframes beast-dot-drift {
+  0%, 100% { transform: translate(-9%, 4%); }
+  50% { transform: translate(9%, -5%); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .motion-dot-field::before, .motion-dot-field::after {
+    animation: beast-dot-breathe 4s ease-in-out infinite, beast-dot-drift 18s ease-in-out infinite;
+  }
+  .motion-dot-field::after {
+    animation-delay: -2s, -9s;
+    animation-duration: 4s, 23s;
+    animation-direction: normal, reverse;
+  }
+}
+
+@property --beast-dot-wave-row {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: -100;
+}
+
+/* Irregular groups for scenes that use drifting lights instead of a grid. */
+.motion-dot-field-organic::before,
+.motion-dot-field-organic::after {
+  --beast-organic-radius-52: calc(var(--beast-dot-radius) * (1 + max(0, 1 - max(52 - var(--beast-dot-wave-row), var(--beast-dot-wave-row) - 52) / 14) * .6));
+  --beast-organic-radius-43: calc(var(--beast-dot-radius) * (1 + max(0, 1 - max(43 - var(--beast-dot-wave-row), var(--beast-dot-wave-row) - 43) / 14) * .6));
+  --beast-organic-radius-61: calc(var(--beast-dot-radius) * (1 + max(0, 1 - max(61 - var(--beast-dot-wave-row), var(--beast-dot-wave-row) - 61) / 14) * .6));
+  --beast-organic-radius-35: calc(var(--beast-dot-radius) * (1 + max(0, 1 - max(35 - var(--beast-dot-wave-row), var(--beast-dot-wave-row) - 35) / 14) * .6));
+  --beast-organic-radius-53: calc(var(--beast-dot-radius) * (1 + max(0, 1 - max(53 - var(--beast-dot-wave-row), var(--beast-dot-wave-row) - 53) / 14) * .6));
+  --beast-organic-radius-66: calc(var(--beast-dot-radius) * (1 + max(0, 1 - max(66 - var(--beast-dot-wave-row), var(--beast-dot-wave-row) - 66) / 14) * .6));
+  --beast-organic-radius-41: calc(var(--beast-dot-radius) * (1 + max(0, 1 - max(41 - var(--beast-dot-wave-row), var(--beast-dot-wave-row) - 41) / 14) * .6));
+  --beast-organic-radius-48: calc(var(--beast-dot-radius) * (1 + max(0, 1 - max(48 - var(--beast-dot-wave-row), var(--beast-dot-wave-row) - 48) / 14) * .6));
+  --beast-organic-radius-60: calc(var(--beast-dot-radius) * (1 + max(0, 1 - max(60 - var(--beast-dot-wave-row), var(--beast-dot-wave-row) - 60) / 14) * .6));
+  background-image:
+    radial-gradient(circle at 27% 52%, currentColor var(--beast-organic-radius-52), transparent calc(var(--beast-organic-radius-52) + .6px)),
+    radial-gradient(circle at 34% 43%, currentColor var(--beast-organic-radius-43), transparent calc(var(--beast-organic-radius-43) + .6px)),
+    radial-gradient(circle at 39% 61%, currentColor var(--beast-organic-radius-61), transparent calc(var(--beast-organic-radius-61) + .6px)),
+    radial-gradient(circle at 44% 35%, currentColor var(--beast-organic-radius-35), transparent calc(var(--beast-organic-radius-35) + .6px)),
+    radial-gradient(circle at 49% 53%, currentColor var(--beast-organic-radius-53), transparent calc(var(--beast-organic-radius-53) + .6px)),
+    radial-gradient(circle at 54% 66%, currentColor var(--beast-organic-radius-66), transparent calc(var(--beast-organic-radius-66) + .6px)),
+    radial-gradient(circle at 57% 41%, currentColor var(--beast-organic-radius-41), transparent calc(var(--beast-organic-radius-41) + .6px)),
+    radial-gradient(circle at 65% 48%, currentColor var(--beast-organic-radius-48), transparent calc(var(--beast-organic-radius-48) + .6px)),
+    radial-gradient(circle at 69% 60%, currentColor var(--beast-organic-radius-60), transparent calc(var(--beast-organic-radius-60) + .6px)),
+    radial-gradient(ellipse closest-side at center, var(--beast-dot-cloud-color), transparent 70%);
+  background-position: center;
+  background-size: 100% 100%;
+}
+.motion-dot-field-organic::after {
+  inset: -2% 2% 5% -5%;
+  rotate: 24deg;
+}
+@keyframes beast-dot-organic-flight {
+  0%, 100% { transform: translate(-14%, 6%) rotate(-8deg); }
+  35% { transform: translate(4%, -10%) rotate(6deg); }
+  70% { transform: translate(15%, 2%) rotate(13deg); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .motion-dot-field-organic::before,
+  .motion-dot-field-organic::after {
+    animation-name: beast-dot-breathe, beast-dot-organic-flight;
+  }
+  .motion-dot-field-organic::before { animation-duration: 5s, 19s; }
+  .motion-dot-field-organic::after { animation-duration: 7s, 27s; }
+}
+
+.motion-cloud-lights {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}

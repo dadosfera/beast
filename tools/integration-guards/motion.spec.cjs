@@ -240,3 +240,184 @@ test('replay restarts the entrances of the current slide', async ({ page }) => {
   await expect.poll(() => page.evaluate(() => document.getAnimations().filter(animation => animation.playState === 'running').length)).toBeGreaterThan(0);
   await expect(page.locator('.motion-stage')).not.toHaveClass(/is-held/);
 });
+
+test('dot field grows and shrinks while drifting and is static for reduced motion', async ({ page }) => {
+  await page.goto(deck);
+  await page.evaluate(() => {
+    const host = document.body.appendChild(document.createElement('div'));
+    ReactDOM.createRoot(host).render(React.createElement(window.BeastDadosferaDesignSystem_d7d0ae.DotField));
+  });
+  const field = page.locator('.motion-dot-field');
+  await expect(field).toHaveAttribute('aria-hidden', 'true');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const radii = await field.evaluate(element => {
+    const animations = element.getAnimations({ subtree: true });
+    const pulse = animations.filter(animation => animation.animationName === 'beast-dot-breathe');
+    const drift = animations.filter(animation => animation.animationName === 'beast-dot-drift');
+    if (drift.length !== 2) throw Error('Expected both layers to drift');
+    drift.forEach(animation => animation.pause());
+    pulse.forEach(animation => animation.pause());
+    return [0, 2000, 4000].map(time => {
+      pulse.forEach(animation => { animation.currentTime = time; });
+      return parseFloat(getComputedStyle(element, '::before').getPropertyValue('--beast-dot-radius'));
+    });
+  });
+  expect(radii).toEqual([1, 3, 1]);
+  const layers = await field.evaluate(element => {
+    element.style.setProperty('--beast-dot-max-radius', '7px');
+    const animations = element.getAnimations({ subtree: true });
+    const pulse = animations.filter(animation => animation.animationName === 'beast-dot-breathe');
+    const drift = animations.filter(animation => animation.animationName === 'beast-dot-drift');
+    pulse.forEach(animation => { animation.currentTime = 2000; });
+    const read = pseudo => getComputedStyle(element, pseudo);
+    const samples = [0, 9000].map(time => {
+      drift.forEach(animation => { animation.currentTime = time; });
+      return ['::before', '::after'].map(pseudo => read(pseudo).transform);
+    });
+    return {
+      radius: read('::before').getPropertyValue('--beast-dot-radius').trim(),
+      gradients: ['::before', '::after'].map(pseudo =>
+        (read(pseudo).backgroundImage.match(/radial-gradient/g) || []).length),
+      samples,
+    };
+  });
+  expect(layers.radius).toBe('7px');
+  expect(layers.gradients).toEqual([2, 2]);
+  for (const layer of [0, 1]) expect(layers.samples[0][layer]).not.toBe(layers.samples[1][layer]);
+  for (const media of [{ reducedMotion: 'reduce' }, { media: 'print', reducedMotion: 'no-preference' }]) {
+    await page.emulateMedia(media);
+    const states = await field.evaluate(element => ['::before', '::after'].map(pseudo => {
+      const style = getComputedStyle(element, pseudo);
+      return [style.animationName, style.transform];
+    }));
+    expect(states).toEqual([['none', 'none'], ['none', 'none']]);
+  }
+});
+
+for (const variant of ['organized', 'organic']) {
+  test(`${variant} backdrop has empty pixels outside its drifting cloud`, async ({ page }) => {
+    await page.goto(deck);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.evaluate(variant => {
+      const opening = document.createElement('div');
+      Object.assign(opening.style, {
+        position: 'fixed', top: '0', left: '0', width: '400px', height: '240px',
+        background: 'white', color: 'black', zIndex: '10000',
+      });
+      opening.id = 'opening-test';
+      document.body.appendChild(opening);
+      ReactDOM.createRoot(opening).render(
+        React.createElement(window.BeastDadosferaDesignSystem_d7d0ae.DotField, { variant }),
+      );
+    }, variant);
+    const field = page.locator('#opening-test .motion-dot-field');
+    await expect(field).toBeAttached();
+    // Isolate one layer to compare the same cloud's leading and trailing edges.
+    await page.addStyleTag({ content: '#opening-test .motion-dot-field::after { display: none; }' });
+    const frames = [];
+    for (const time of [0, variant === 'organic' ? 13300 : 9000]) {
+      await field.evaluate((element, timestamp) => {
+        for (const animation of element.getAnimations({ subtree: true })) {
+          animation.pause();
+          animation.currentTime = animation.animationName !== 'beast-dot-breathe' ? timestamp : 2000;
+        }
+      }, time);
+      const png = await page.locator('#opening-test').screenshot();
+      frames.push(await page.evaluate(async bytes => {
+        const image = new Image();
+        image.src = 'data:image/png;base64,' + bytes;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const context = canvas.getContext('2d');
+        context.drawImage(image, 0, 0);
+        const coloredPixels = (x, y, width, height) => {
+          const data = context.getImageData(x, y, width, height).data;
+          let count = 0;
+          for (let i = 0; i < data.length; i += 4) {
+            if (data[i] !== 255 || data[i + 1] !== 255 || data[i + 2] !== 255) count++;
+          }
+          return count;
+        };
+        return {
+          corners: [[0, 0], [380, 0], [0, 220], [380, 220]].map(([x, y]) => coloredPixels(x, y, 20, 20)),
+          left: coloredPixels(50, 110, 15, 20),
+          right: coloredPixels(335, 110, 15, 20),
+        };
+      }, png.toString('base64')));
+    }
+    expect(frames.map(frame => frame.corners)).toEqual([[0, 0, 0, 0], [0, 0, 0, 0]]);
+    expect(frames[0].left).toBeGreaterThan(0);
+    expect(frames[0].right).toBe(0);
+    expect(frames[1].left).toBe(0);
+    expect(frames[1].right).toBeGreaterThan(0);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    expect(await field.evaluate(element => getComputedStyle(element, '::before').animationName)).toBe('none');
+  });
+}
+
+test('organic interaction wave travels through dot rows and stops for reduced motion', async ({ page }) => {
+  await page.goto(deck);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.evaluate(() => {
+    const scene = document.body.appendChild(document.createElement('div'));
+    scene.id = 'wave-scene';
+    ReactDOM.createRoot(scene).render(React.createElement(
+      window.BeastDadosferaDesignSystem_d7d0ae.DotField,
+      { variant: 'organic', interactionWave: true },
+    ));
+  });
+  const field = page.locator('#wave-scene .motion-dot-field');
+  await expect(field).toBeAttached();
+  const scene = page.locator('#wave-scene');
+  await scene.dispatchEvent('click');
+  const radii = await field.evaluate(element => {
+    const wave = element.getAnimations()[0];
+    wave.pause();
+    return [0, 1250 * (52 + 15) / 130].map(time => {
+      wave.currentTime = time;
+      return parseFloat(getComputedStyle(element, '::before').getPropertyValue('--beast-dot-wave-row'));
+    });
+  });
+  expect(radii[0]).toBe(-15);
+  expect(radii[1]).toBeCloseTo(52);
+  await scene.dispatchEvent('keydown', { key: 'ArrowRight' });
+  expect(await field.evaluate(element => element.getAnimations().length)).toBe(1);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(() => field.evaluate(element => element.getAnimations().length)).toBe(0);
+  await scene.dispatchEvent('click');
+  expect(await field.evaluate(element => element.getAnimations().length)).toBe(0);
+});
+
+test('CloudLights follows the closing scene cloud and keeps the canvas click-through', async ({ page }) => {
+  await page.goto(deck);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.evaluate(() => {
+    const scene = document.body.appendChild(document.createElement('div'));
+    Object.assign(scene.style, { position: 'fixed', inset: '0 auto auto 0', zIndex: 1000, width: '400px', height: '240px' });
+    scene.id = 'closing-test';
+    const h = React.createElement;
+    const cloud = h('div', {
+      className: 'closing-cloud',
+      style: { position: 'absolute', left: 20, top: 50, width: 160, height: 140 },
+    });
+    ReactDOM.createRoot(scene).render(h(React.Fragment, null, cloud, h(
+      window.BeastDadosferaDesignSystem_d7d0ae.CloudLights,
+      { cloudSelector: '.closing-cloud', width: 400, height: 240 },
+    )));
+  });
+  const canvas = page.locator('#closing-test canvas');
+  await expect(canvas).toHaveAttribute('aria-hidden', 'true');
+  await expect(canvas).toHaveCSS('pointer-events', 'none');
+  const coverage = () => canvas.evaluate(element => {
+    const ctx = element.getContext('2d');
+    const hasLights = x => ctx.getImageData(x, 0, 200, 240).data.some((value, i) => i % 4 === 3 && value > 0);
+    return [hasLights(0), hasLights(200)];
+  });
+  await expect.poll(coverage).toEqual([true, false]);
+  await page.locator('.closing-cloud').evaluate(cloud => { cloud.style.left = '220px'; });
+  await expect.poll(coverage).toEqual([false, true]);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(coverage).toEqual([false, true]);
+});
