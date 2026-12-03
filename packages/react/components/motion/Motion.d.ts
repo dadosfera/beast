@@ -6,4 +6,12 @@ export declare function Reveal(props: RevealProps): JSX.Element;
 export interface StaggerProps { children?: React.ReactNode; variant?: 'rise' | 'fade' | 'left' | 'right' | 'pop' | 'grow-x' | 'grow-y'; from?: number; step?: number; scene?: number; }
 export declare function Stagger(props: StaggerProps): JSX.Element;
 
-export declare function DotField(props: Pick<React.HTMLAttributes<HTMLSpanElement>, 'className' | 'style'>): JSX.Element;
+export interface DotFieldProps {
+  className?: string;
+  style?: React.CSSProperties & {
+    '--beast-dot-max-radius'?: string;
+    '--beast-dot-cloud-first'?: string;
+    '--beast-dot-cloud-second'?: string;
+  };
+}
+export declare function DotField(props: DotFieldProps): JSX.Element;

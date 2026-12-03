@@ -21,3 +21,9 @@ Set its color with the CSS `color` property and layer content above it. Two
 offset grids drift while their dots grow and shrink out of phase. The field
 is static in print and when reduced motion is requested. Standalone HTML can
 use `<span class="motion-dot-field" aria-hidden="true"></span>` with the same tokens.
+
+The two drifting layers each paint a gradient cloud and a dot group. Set
+`--beast-dot-max-radius` on the field to enlarge the 3px pulse peak, and
+`--beast-dot-cloud-first` and `--beast-dot-cloud-second` to change the cloud colors.
+Each layer keeps its cloud and dots together as it moves. Print and reduced
+motion show the same composition without drift or pulses.

@@ -253,7 +253,9 @@ test('dot field grows and shrinks while drifting and is static for reduced motio
   const radii = await field.evaluate(element => {
     const animations = element.getAnimations({ subtree: true });
     const pulse = animations.filter(animation => animation.animationName === 'beast-dot-breathe');
-    if (!animations.some(animation => animation.animationName === 'beast-dot-drift')) throw Error('Missing drift');
+    const drift = animations.filter(animation => animation.animationName === 'beast-dot-drift');
+    if (drift.length !== 2) throw Error('Expected both layers to drift');
+    drift.forEach(animation => animation.pause());
     pulse.forEach(animation => animation.pause());
     return [0, 2000, 4000].map(time => {
       pulse.forEach(animation => { animation.currentTime = time; });
@@ -261,6 +263,33 @@ test('dot field grows and shrinks while drifting and is static for reduced motio
     });
   });
   expect(radii).toEqual([1, 3, 1]);
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  expect(await field.evaluate(element => getComputedStyle(element, '::before').animationName)).toBe('none');
+  const layers = await field.evaluate(element => {
+    element.style.setProperty('--beast-dot-max-radius', '7px');
+    const animations = element.getAnimations({ subtree: true });
+    const pulse = animations.filter(animation => animation.animationName === 'beast-dot-breathe');
+    const drift = animations.filter(animation => animation.animationName === 'beast-dot-drift');
+    pulse.forEach(animation => { animation.currentTime = 2000; });
+    const read = pseudo => getComputedStyle(element, pseudo);
+    const samples = [0, 9000].map(time => {
+      drift.forEach(animation => { animation.currentTime = time; });
+      return ['::before', '::after'].map(pseudo => read(pseudo).transform);
+    });
+    return {
+      radius: read('::before').getPropertyValue('--beast-dot-radius').trim(),
+      gradients: ['::before', '::after'].map(pseudo =>
+        (read(pseudo).backgroundImage.match(/radial-gradient/g) || []).length),
+      samples,
+    };
+  });
+  expect(layers.radius).toBe('7px');
+  expect(layers.gradients).toEqual([2, 2]);
+  for (const layer of [0, 1]) expect(layers.samples[0][layer]).not.toBe(layers.samples[1][layer]);
+  for (const media of [{ reducedMotion: 'reduce' }, { media: 'print', reducedMotion: 'no-preference' }]) {
+    await page.emulateMedia(media);
+    const states = await field.evaluate(element => ['::before', '::after'].map(pseudo => {
+      const style = getComputedStyle(element, pseudo);
+      return [style.animationName, style.transform];
+    }));
+    expect(states).toEqual([['none', 'none'], ['none', 'none']]);
+  }
 });

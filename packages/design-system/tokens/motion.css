@@ -133,23 +133,35 @@
 .motion-dot-field::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -12%;
   --beast-dot-radius: 1.5px;
-  background-image: radial-gradient(circle, currentColor var(--beast-dot-radius), transparent calc(var(--beast-dot-radius) + .5px));
-  background-size: 36px 36px;
+  --beast-dot-cloud-color: var(--beast-dot-cloud-first, rgba(74, 109, 210, .24));
+  /* Paint the cloud and its dots on the same layer so they travel together. */
+  background-image:
+    radial-gradient(circle, currentColor var(--beast-dot-radius), transparent calc(var(--beast-dot-radius) + .5px)),
+    radial-gradient(ellipse at 50% 50%, var(--beast-dot-cloud-color), transparent 70%);
+  background-size: 36px 36px, 100% 100%;
+  mask-image: radial-gradient(ellipse at center, black 12%, transparent 70%);
 }
-.motion-dot-field::after { background-position: 18px 18px; }
+.motion-dot-field::after {
+  --beast-dot-cloud-color: var(--beast-dot-cloud-second, rgba(75, 190, 202, .22));
+  background-position: 18px 18px, center;
+}
 @keyframes beast-dot-breathe {
   0%, 100% { --beast-dot-radius: 1px; }
-  50% { --beast-dot-radius: 3px; }
+  50% { --beast-dot-radius: var(--beast-dot-max-radius, 3px); }
 }
-@keyframes beast-dot-drift { to { background-position-x: 36px; } }
+@keyframes beast-dot-drift {
+  0%, 100% { transform: translate(-9%, 4%); }
+  50% { transform: translate(9%, -5%); }
+}
 @media screen and (prefers-reduced-motion: no-preference) {
   .motion-dot-field::before, .motion-dot-field::after {
-    animation: beast-dot-breathe 4s ease-in-out infinite, beast-dot-drift 18s linear infinite;
+    animation: beast-dot-breathe 4s ease-in-out infinite, beast-dot-drift 18s ease-in-out infinite;
   }
   .motion-dot-field::after {
-    background-position-x: 0;
     animation-delay: -2s, -9s;
+    animation-duration: 4s, 23s;
+    animation-direction: normal, reverse;
   }
 }
