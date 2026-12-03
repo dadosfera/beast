@@ -15,3 +15,9 @@ Reveal and Stagger: entrances, ambient loops and hover feedback from `tokens/mot
 - `hover`: lift | tint. At most one or two loops per view, on the element that carries the message.
 - `Stagger` clones its children instead of wrapping them; each child must accept `className` and `style`.
 - Motion is short eases without bounce and is switched off under `prefers-reduced-motion`.
+
+Use `<DotField />` inside a positioned container for a decorative background.
+Set its color with the CSS `color` property and layer content above it. Two
+offset grids drift while their dots grow and shrink out of phase. The field
+is static in print and when reduced motion is requested. Standalone HTML can
+use `<span class="motion-dot-field" aria-hidden="true"></span>` with the same tokens.

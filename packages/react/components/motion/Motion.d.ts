@@ -5,3 +5,5 @@ export declare function Reveal(props: RevealProps): JSX.Element;
 /** Stagger: gives consecutive children their place in the stagger without wrapping them. Children must accept `className` and `style`. */
 export interface StaggerProps { children?: React.ReactNode; variant?: 'rise' | 'fade' | 'left' | 'right' | 'pop' | 'grow-x' | 'grow-y'; from?: number; step?: number; scene?: number; }
 export declare function Stagger(props: StaggerProps): JSX.Element;
+
+export declare function DotField(props: Pick<React.HTMLAttributes<HTMLSpanElement>, 'className' | 'style'>): JSX.Element;

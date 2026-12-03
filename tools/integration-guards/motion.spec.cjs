@@ -240,3 +240,27 @@ test('replay restarts the entrances of the current slide', async ({ page }) => {
   await expect.poll(() => page.evaluate(() => document.getAnimations().filter(animation => animation.playState === 'running').length)).toBeGreaterThan(0);
   await expect(page.locator('.motion-stage')).not.toHaveClass(/is-held/);
 });
+
+test('dot field grows and shrinks while drifting and is static for reduced motion', async ({ page }) => {
+  await page.goto(deck);
+  await page.evaluate(() => {
+    const host = document.body.appendChild(document.createElement('div'));
+    ReactDOM.createRoot(host).render(React.createElement(window.BeastDadosferaDesignSystem_d7d0ae.DotField));
+  });
+  const field = page.locator('.motion-dot-field');
+  await expect(field).toHaveAttribute('aria-hidden', 'true');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const radii = await field.evaluate(element => {
+    const animations = element.getAnimations({ subtree: true });
+    const pulse = animations.filter(animation => animation.animationName === 'beast-dot-breathe');
+    if (!animations.some(animation => animation.animationName === 'beast-dot-drift')) throw Error('Missing drift');
+    pulse.forEach(animation => animation.pause());
+    return [0, 2000, 4000].map(time => {
+      pulse.forEach(animation => { animation.currentTime = time; });
+      return parseFloat(getComputedStyle(element, '::before').getPropertyValue('--beast-dot-radius'));
+    });
+  });
+  expect(radii).toEqual([1, 3, 1]);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(await field.evaluate(element => getComputedStyle(element, '::before').animationName)).toBe('none');
+});
