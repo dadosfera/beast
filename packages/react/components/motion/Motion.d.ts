@@ -8,6 +8,7 @@ export declare function Stagger(props: StaggerProps): JSX.Element;
 
 export interface DotFieldProps {
   variant?: 'organized' | 'organic';
+  interactionWave?: boolean;
   className?: string;
   style?: React.CSSProperties & {
     '--beast-dot-max-radius'?: string;

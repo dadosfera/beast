@@ -356,3 +356,36 @@ for (const variant of ['organized', 'organic']) {
     expect(await field.evaluate(element => getComputedStyle(element, '::before').animationName)).toBe('none');
   });
 }
+
+test('organic interaction wave travels through dot rows and stops for reduced motion', async ({ page }) => {
+  await page.goto(deck);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.evaluate(() => {
+    const scene = document.body.appendChild(document.createElement('div'));
+    scene.id = 'wave-scene';
+    ReactDOM.createRoot(scene).render(React.createElement(
+      window.BeastDadosferaDesignSystem_d7d0ae.DotField,
+      { variant: 'organic', interactionWave: true },
+    ));
+  });
+  const field = page.locator('#wave-scene .motion-dot-field');
+  await expect(field).toBeAttached();
+  const scene = page.locator('#wave-scene');
+  await scene.dispatchEvent('click');
+  const radii = await field.evaluate(element => {
+    const wave = element.getAnimations()[0];
+    wave.pause();
+    return [0, 1250 * (52 + 15) / 130].map(time => {
+      wave.currentTime = time;
+      return parseFloat(getComputedStyle(element, '::before').getPropertyValue('--beast-dot-wave-row'));
+    });
+  });
+  expect(radii[0]).toBe(-15);
+  expect(radii[1]).toBeCloseTo(52);
+  await scene.dispatchEvent('keydown', { key: 'ArrowRight' });
+  expect(await field.evaluate(element => element.getAnimations().length)).toBe(1);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(() => field.evaluate(element => element.getAnimations().length)).toBe(0);
+  await scene.dispatchEvent('click');
+  expect(await field.evaluate(element => element.getAnimations().length)).toBe(0);
+});

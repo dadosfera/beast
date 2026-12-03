@@ -35,6 +35,32 @@ export function Stagger({ children, variant = 'rise', from = 0, step = 1, scene 
 }
 
 /** Decorative drifting dots with alternating radius pulses. Position the parent. */
-export function DotField({ className, style, variant = 'organized' } = {}) {
-  return <span aria-hidden="true" className={names('motion-dot-field', variant === 'organic' && 'motion-dot-field-organic', className)} style={style} />;
+export function DotField({ className, style, variant = 'organized', interactionWave = false } = {}) {
+  const field = React.useRef(null);
+  React.useEffect(() => {
+    if (variant !== 'organic' || !interactionWave) return;
+    const element = field.current;
+    const scene = element.parentElement;
+    const preference = window.matchMedia('screen and (prefers-reduced-motion: no-preference)');
+    let wave;
+    const cancelWave = () => wave?.cancel();
+    const startWave = event => {
+      if (!preference.matches || event.repeat) return;
+      cancelWave();
+      wave = element.animate(
+        [{ '--beast-dot-wave-row': '-15' }, { '--beast-dot-wave-row': '115' }],
+        { duration: 1250, easing: 'linear' },
+      );
+    };
+    scene.addEventListener('click', startWave);
+    scene.addEventListener('keydown', startWave);
+    preference.addEventListener('change', cancelWave);
+    return () => {
+      cancelWave();
+      scene.removeEventListener('click', startWave);
+      scene.removeEventListener('keydown', startWave);
+      preference.removeEventListener('change', cancelWave);
+    };
+  }, [variant, interactionWave]);
+  return <span ref={field} aria-hidden="true" className={names('motion-dot-field', variant === 'organic' && 'motion-dot-field-organic', className)} style={style} />;
 }

@@ -32,3 +32,7 @@ Use `<DotField variant="organic" />` for irregular groups of drifting lights.
 The organized variant remains the default. In standalone HTML add
 `motion-dot-field-organic` alongside `motion-dot-field`. Both variants use
 the same finite cloud mask and respect reduced motion and print.
+
+Add `interactionWave` to the React organic variant for a traveling pulse on
+clicks and keydowns that reach the field's parent. Keyboard input must bubble
+through that parent. The decorative field itself never receives pointer input.
