@@ -389,3 +389,35 @@ test('organic interaction wave travels through dot rows and stops for reduced mo
   await scene.dispatchEvent('click');
   expect(await field.evaluate(element => element.getAnimations().length)).toBe(0);
 });
+
+test('CloudLights follows the closing scene cloud and keeps the canvas click-through', async ({ page }) => {
+  await page.goto(deck);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.evaluate(() => {
+    const scene = document.body.appendChild(document.createElement('div'));
+    Object.assign(scene.style, { position: 'fixed', inset: '0 auto auto 0', zIndex: 1000, width: '400px', height: '240px' });
+    scene.id = 'closing-test';
+    const h = React.createElement;
+    const cloud = h('div', {
+      className: 'closing-cloud',
+      style: { position: 'absolute', left: 20, top: 50, width: 160, height: 140 },
+    });
+    ReactDOM.createRoot(scene).render(h(React.Fragment, null, cloud, h(
+      window.BeastDadosferaDesignSystem_d7d0ae.CloudLights,
+      { cloudSelector: '.closing-cloud', width: 400, height: 240 },
+    )));
+  });
+  const canvas = page.locator('#closing-test canvas');
+  await expect(canvas).toHaveAttribute('aria-hidden', 'true');
+  await expect(canvas).toHaveCSS('pointer-events', 'none');
+  const coverage = () => canvas.evaluate(element => {
+    const ctx = element.getContext('2d');
+    const hasLights = x => ctx.getImageData(x, 0, 200, 240).data.some((value, i) => i % 4 === 3 && value > 0);
+    return [hasLights(0), hasLights(200)];
+  });
+  await expect.poll(coverage).toEqual([true, false]);
+  await page.locator('.closing-cloud').evaluate(cloud => { cloud.style.left = '220px'; });
+  await expect.poll(coverage).toEqual([false, true]);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(coverage).toEqual([false, true]);
+});

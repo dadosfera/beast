@@ -17,3 +17,13 @@ export interface DotFieldProps {
   };
 }
 export declare function DotField(props?: DotFieldProps): JSX.Element;
+
+export interface CloudLightsProps {
+  cloudSelector: string;
+  width?: number;
+  height?: number;
+  maxRadius?: number;
+  className?: string;
+  style?: React.CSSProperties;
+}
+export declare function CloudLights(props: CloudLightsProps): JSX.Element;

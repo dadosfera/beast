@@ -36,3 +36,9 @@ the same finite cloud mask and respect reduced motion and print.
 Add `interactionWave` to the React organic variant for a traveling pulse on
 clicks and keydowns that reach the field's parent. Keyboard input must bubble
 through that parent. The decorative field itself never receives pointer input.
+
+For the canvas effect from the closing slide use
+`<CloudLights cloudSelector=".closing-cloud" />` inside the positioned scene.
+The selector matches cloud elements within that scene. Their live geometry
+drives the density and radius of the lights. Keep the scene mounted only while
+in use. Clicks and keydowns within it launch the vertical wave.

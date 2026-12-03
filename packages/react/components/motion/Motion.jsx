@@ -64,3 +64,81 @@ export function DotField({ className, style, variant = 'organized', interactionW
   }, [variant, interactionWave]);
   return <span ref={field} aria-hidden="true" className={names('motion-dot-field', variant === 'organic' && 'motion-dot-field-organic', className)} style={style} />;
 }
+
+/** Canvas lights driven by the actual positions of moving background clouds. */
+export function CloudLights({ cloudSelector, width = 1600, height = 900, maxRadius = 3, className, style }) {
+  const canvas = React.useRef(null);
+  React.useEffect(() => {
+    const element = canvas.current;
+    const scene = element.parentElement;
+    const ctx = element.getContext('2d');
+    if (!ctx) return;
+    const motion = window.matchMedia('screen and (prefers-reduced-motion: no-preference)');
+    let frame;
+    let wave = -Infinity;
+    const excite = event => {
+      if (motion.matches && !event.repeat) wave = performance.now();
+    };
+    function draw(time) {
+      ctx.clearRect(0, 0, width, height);
+      const bounds = element.getBoundingClientRect();
+      if (bounds.width && bounds.height) {
+        const clouds = [...scene.querySelectorAll(cloudSelector)].map(cloud => {
+          const rect = cloud.getBoundingClientRect();
+          return {
+            x: (rect.left + rect.width / 2 - bounds.left) * width / bounds.width,
+            y: (rect.top + rect.height / 2 - bounds.top) * height / bounds.height,
+            radius: rect.width * width / bounds.width * .42,
+          };
+        }).filter(cloud => cloud.radius > 0);
+        for (let y = 0; y < height; y += 26) {
+          for (let x = 0; x < width; x += 26) {
+            let density = 0;
+            for (const cloud of clouds) {
+              const distance = Math.hypot(x - cloud.x, y - cloud.y) / cloud.radius;
+              if (distance < 1) {
+                density += Math.exp(-((distance / .62) ** 2) / 2) * Math.min(1, (1 - distance) * 5);
+              }
+            }
+            if (!density) continue;
+            const shimmer = Math.sin(x * .012 + time * .0016) * Math.sin(y * .015 - time * .0014);
+            const pulse = Math.exp(-(((y - (time - wave) * .9) / 70) ** 2));
+            const intensity = Math.max(0, (Math.min(density, 1.2) * (1 + .12 * shimmer + .6 * pulse) - .18) / .82);
+            if (!intensity) continue;
+            ctx.beginPath();
+            ctx.arc(x, y, Math.min(maxRadius, intensity * 2.6), 0, 2 * Math.PI);
+            ctx.fillStyle = `rgba(42,30,170,${.06 + intensity * .3})`;
+            ctx.fill();
+          }
+        }
+      }
+    }
+    function animate(time) {
+      draw(time);
+      frame = requestAnimationFrame(animate);
+    }
+    function refresh() {
+      cancelAnimationFrame(frame);
+      wave = -Infinity;
+      if (motion.matches) frame = requestAnimationFrame(animate);
+      else draw(0);
+    }
+    const observer = new ResizeObserver(() => { if (!motion.matches) draw(0); });
+    observer.observe(element);
+    motion.addEventListener('change', refresh);
+    scene.addEventListener('click', excite);
+    scene.addEventListener('keydown', excite);
+    refresh();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      motion.removeEventListener('change', refresh);
+      scene.removeEventListener('click', excite);
+      scene.removeEventListener('keydown', excite);
+    };
+  }, [cloudSelector, width, height, maxRadius]);
+  return <canvas
+    ref={canvas} aria-hidden="true" width={width} height={height}
+    className={names('motion-cloud-lights', className)} style={style}
+  />;
+}
