@@ -7,6 +7,7 @@ export interface StaggerProps { children?: React.ReactNode; variant?: 'rise' | '
 export declare function Stagger(props: StaggerProps): JSX.Element;
 
 export interface DotFieldProps {
+  variant?: 'organized' | 'organic';
   className?: string;
   style?: React.CSSProperties & {
     '--beast-dot-max-radius'?: string;
@@ -14,4 +15,4 @@ export interface DotFieldProps {
     '--beast-dot-cloud-second'?: string;
   };
 }
-export declare function DotField(props: DotFieldProps): JSX.Element;
+export declare function DotField(props?: DotFieldProps): JSX.Element;

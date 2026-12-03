@@ -27,3 +27,8 @@ The two drifting layers each paint a gradient cloud and a dot group. Set
 `--beast-dot-cloud-first` and `--beast-dot-cloud-second` to change the cloud colors.
 Each layer keeps its cloud and dots together as it moves. Print and reduced
 motion show the same composition without drift or pulses.
+
+Use `<DotField variant="organic" />` for irregular groups of drifting lights.
+The organized variant remains the default. In standalone HTML add
+`motion-dot-field-organic` alongside `motion-dot-field`. Both variants use
+the same finite cloud mask and respect reduced motion and print.

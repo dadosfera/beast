@@ -166,3 +166,39 @@
     animation-direction: normal, reverse;
   }
 }
+
+/* Irregular groups for scenes that use drifting lights instead of a grid. */
+.motion-dot-field-organic::before,
+.motion-dot-field-organic::after {
+  --beast-organic-core: currentColor var(--beast-dot-radius), transparent calc(var(--beast-dot-radius) + .6px);
+  background-image:
+    radial-gradient(circle at 27% 52%, var(--beast-organic-core)),
+    radial-gradient(circle at 34% 43%, var(--beast-organic-core)),
+    radial-gradient(circle at 39% 61%, var(--beast-organic-core)),
+    radial-gradient(circle at 44% 35%, var(--beast-organic-core)),
+    radial-gradient(circle at 49% 53%, var(--beast-organic-core)),
+    radial-gradient(circle at 54% 66%, var(--beast-organic-core)),
+    radial-gradient(circle at 57% 41%, var(--beast-organic-core)),
+    radial-gradient(circle at 65% 48%, var(--beast-organic-core)),
+    radial-gradient(circle at 69% 60%, var(--beast-organic-core)),
+    radial-gradient(ellipse closest-side at center, var(--beast-dot-cloud-color), transparent 70%);
+  background-position: center;
+  background-size: 100% 100%;
+}
+.motion-dot-field-organic::after {
+  inset: -2% 2% 5% -5%;
+  rotate: 24deg;
+}
+@keyframes beast-dot-organic-flight {
+  0%, 100% { transform: translate(-14%, 6%) rotate(-8deg); }
+  35% { transform: translate(4%, -10%) rotate(6deg); }
+  70% { transform: translate(15%, 2%) rotate(13deg); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .motion-dot-field-organic::before,
+  .motion-dot-field-organic::after {
+    animation-name: beast-dot-breathe, beast-dot-organic-flight;
+  }
+  .motion-dot-field-organic::before { animation-duration: 5s, 19s; }
+  .motion-dot-field-organic::after { animation-duration: 7s, 27s; }
+}

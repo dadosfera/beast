@@ -294,61 +294,65 @@ test('dot field grows and shrinks while drifting and is static for reduced motio
   }
 });
 
-test('opening backdrop has empty pixels outside its drifting cloud', async ({ page }) => {
-  await page.goto(deck);
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.evaluate(() => {
-    const opening = document.createElement('div');
-    Object.assign(opening.style, {
-      position: 'fixed', top: '0', left: '0', width: '400px', height: '240px',
-      background: 'white', color: 'black', zIndex: '10000',
-    });
-    opening.id = 'opening-test';
-    document.body.appendChild(opening);
-    ReactDOM.createRoot(opening).render(
-      React.createElement(window.BeastDadosferaDesignSystem_d7d0ae.DotField),
-    );
-  });
-  const field = page.locator('#opening-test .motion-dot-field');
-  await expect(field).toBeAttached();
-  // Isolate one layer to compare the same cloud's leading and trailing edges.
-  await page.addStyleTag({ content: '#opening-test .motion-dot-field::after { display: none; }' });
-  const frames = [];
-  for (const time of [0, 9000]) {
-    await field.evaluate((element, timestamp) => {
-      for (const animation of element.getAnimations({ subtree: true })) {
-        animation.pause();
-        animation.currentTime = animation.animationName === 'beast-dot-drift' ? timestamp : 2000;
-      }
-    }, time);
-    const png = await page.locator('#opening-test').screenshot();
-    frames.push(await page.evaluate(async bytes => {
-      const image = new Image();
-      image.src = 'data:image/png;base64,' + bytes;
-      await image.decode();
-      const canvas = document.createElement('canvas');
-      canvas.width = image.width;
-      canvas.height = image.height;
-      const context = canvas.getContext('2d');
-      context.drawImage(image, 0, 0);
-      const coloredPixels = (x, y, width, height) => {
-        const data = context.getImageData(x, y, width, height).data;
-        let count = 0;
-        for (let i = 0; i < data.length; i += 4) {
-          if (data[i] !== 255 || data[i + 1] !== 255 || data[i + 2] !== 255) count++;
+for (const variant of ['organized', 'organic']) {
+  test(`${variant} backdrop has empty pixels outside its drifting cloud`, async ({ page }) => {
+    await page.goto(deck);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.evaluate(variant => {
+      const opening = document.createElement('div');
+      Object.assign(opening.style, {
+        position: 'fixed', top: '0', left: '0', width: '400px', height: '240px',
+        background: 'white', color: 'black', zIndex: '10000',
+      });
+      opening.id = 'opening-test';
+      document.body.appendChild(opening);
+      ReactDOM.createRoot(opening).render(
+        React.createElement(window.BeastDadosferaDesignSystem_d7d0ae.DotField, { variant }),
+      );
+    }, variant);
+    const field = page.locator('#opening-test .motion-dot-field');
+    await expect(field).toBeAttached();
+    // Isolate one layer to compare the same cloud's leading and trailing edges.
+    await page.addStyleTag({ content: '#opening-test .motion-dot-field::after { display: none; }' });
+    const frames = [];
+    for (const time of [0, variant === 'organic' ? 13300 : 9000]) {
+      await field.evaluate((element, timestamp) => {
+        for (const animation of element.getAnimations({ subtree: true })) {
+          animation.pause();
+          animation.currentTime = animation.animationName !== 'beast-dot-breathe' ? timestamp : 2000;
         }
-        return count;
-      };
-      return {
-        corners: [[0, 0], [380, 0], [0, 220], [380, 220]].map(([x, y]) => coloredPixels(x, y, 20, 20)),
-        left: coloredPixels(50, 110, 15, 20),
-        right: coloredPixels(335, 110, 15, 20),
-      };
-    }, png.toString('base64')));
-  }
-  expect(frames.map(frame => frame.corners)).toEqual([[0, 0, 0, 0], [0, 0, 0, 0]]);
-  expect(frames[0].left).toBeGreaterThan(0);
-  expect(frames[0].right).toBe(0);
-  expect(frames[1].left).toBe(0);
-  expect(frames[1].right).toBeGreaterThan(0);
-});
+      }, time);
+      const png = await page.locator('#opening-test').screenshot();
+      frames.push(await page.evaluate(async bytes => {
+        const image = new Image();
+        image.src = 'data:image/png;base64,' + bytes;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const context = canvas.getContext('2d');
+        context.drawImage(image, 0, 0);
+        const coloredPixels = (x, y, width, height) => {
+          const data = context.getImageData(x, y, width, height).data;
+          let count = 0;
+          for (let i = 0; i < data.length; i += 4) {
+            if (data[i] !== 255 || data[i + 1] !== 255 || data[i + 2] !== 255) count++;
+          }
+          return count;
+        };
+        return {
+          corners: [[0, 0], [380, 0], [0, 220], [380, 220]].map(([x, y]) => coloredPixels(x, y, 20, 20)),
+          left: coloredPixels(50, 110, 15, 20),
+          right: coloredPixels(335, 110, 15, 20),
+        };
+      }, png.toString('base64')));
+    }
+    expect(frames.map(frame => frame.corners)).toEqual([[0, 0, 0, 0], [0, 0, 0, 0]]);
+    expect(frames[0].left).toBeGreaterThan(0);
+    expect(frames[0].right).toBe(0);
+    expect(frames[1].left).toBe(0);
+    expect(frames[1].right).toBeGreaterThan(0);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    expect(await field.evaluate(element => getComputedStyle(element, '::before').animationName)).toBe('none');
+  });
+}

@@ -35,6 +35,6 @@ export function Stagger({ children, variant = 'rise', from = 0, step = 1, scene 
 }
 
 /** Decorative drifting dots with alternating radius pulses. Position the parent. */
-export function DotField({ className = '', style }) {
-  return <span aria-hidden="true" className={`motion-dot-field ${className}`.trim()} style={style} />;
+export function DotField({ className, style, variant = 'organized' } = {}) {
+  return <span aria-hidden="true" className={names('motion-dot-field', variant === 'organic' && 'motion-dot-field-organic', className)} style={style} />;
 }
