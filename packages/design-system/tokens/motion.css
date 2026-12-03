@@ -139,9 +139,10 @@
   /* Paint the cloud and its dots on the same layer so they travel together. */
   background-image:
     radial-gradient(circle, currentColor var(--beast-dot-radius), transparent calc(var(--beast-dot-radius) + .5px)),
-    radial-gradient(ellipse at 50% 50%, var(--beast-dot-cloud-color), transparent 70%);
+    radial-gradient(ellipse closest-side at center, var(--beast-dot-cloud-color), transparent 70%);
   background-size: 36px 36px, 100% 100%;
-  mask-image: radial-gradient(ellipse at center, black 12%, transparent 70%);
+  /* The outer stop clips both paints to zero alpha for the rest of the layer. */
+  mask-image: radial-gradient(ellipse closest-side at center, black 12%, transparent 70%);
 }
 .motion-dot-field::after {
   --beast-dot-cloud-color: var(--beast-dot-cloud-second, rgba(75, 190, 202, .22));
