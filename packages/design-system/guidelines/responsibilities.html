@@ -1,0 +1,95 @@
+<!-- @dsCard group="Components" viewport="800x640" name="Serviços e papéis de parceiros" subtitle="Módulos, referências funcionais e responsabilidades" -->
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Serviços e papéis de parceiros</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <script
+      src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+      integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+      integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+      crossorigin="anonymous"
+    ></script>
+    <script src="../_ds_bundle.js"></script>
+    <style>
+      body {
+        padding: var(--space-4);
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-6);
+        max-width: var(--layout-content-width);
+        margin-inline: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="demo"></main>
+    <script>
+      const DS = window.BeastDadosferaDesignSystem_d7d0ae;
+      const h = React.createElement;
+      ReactDOM.createRoot(document.getElementById('demo')).render(
+        h(
+          React.Fragment,
+          null,
+          h(DS.ServiceStack, {
+            label: 'Oficina de instrumentos',
+            modulesLabel: 'Módulos da oficina',
+            modules: [
+              { id: 'intake', name: 'Recepção' },
+              { id: 'repairs', name: 'Reparos' },
+              { id: 'delivery', name: 'Retirada' },
+            ],
+            servicesLabel: 'Serviços de apoio',
+            equivalentLabel: 'Função equivalente',
+            services: [
+              {
+                id: 'queue',
+                name: 'Fila de trabalho',
+                purpose: 'Ordena os reparos por prazo.',
+                equivalent: 'Quadro de ordens',
+              },
+              {
+                id: 'stock',
+                name: 'Controle de peças',
+                purpose: 'Reserva materiais para cada reparo.',
+                equivalent: 'Ficha de estoque',
+              },
+              { id: 'alerts', name: 'Avisos', purpose: 'Informa quando o instrumento está pronto.' },
+            ],
+          }),
+          h(DS.PartnerRoles, {
+            label: 'Papéis na oficina',
+            partners: [
+              {
+                id: 'school',
+                name: 'Escola de música',
+                role: 'Coordenação',
+                responsibilities: [
+                  { id: 'schedule', content: 'Organizar as retiradas' },
+                  { id: 'intake', content: 'Conferir os pedidos' },
+                ],
+              },
+              {
+                id: 'makers',
+                name: 'Coletivo de artesãos',
+                role: 'Manutenção',
+                responsibilities: [
+                  { id: 'evaluate', content: 'Avaliar os instrumentos' },
+                  { id: 'repair', content: 'Executar os reparos' },
+                ],
+              },
+            ],
+          }),
+        ),
+      );
+    </script>
+  </body>
+</html>
