@@ -1,0 +1,66 @@
+/* Fixed columns keep long labels from displacing adjacent values in a narrow slide. */
+.beast-matrix {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  color: var(--text-basic-color);
+  background: var(--background-basic-color-1);
+  font-size: var(--text-paragraph-2-font-size);
+  line-height: var(--text-paragraph-2-line-height);
+  overflow-wrap: anywhere;
+}
+
+.beast-matrix > caption {
+  text-align: start;
+  padding-block-end: var(--space-3);
+  color: var(--text-primary-color);
+  font-size: var(--text-heading-6-font-size);
+  line-height: var(--text-heading-6-line-height);
+  font-weight: var(--text-heading-6-font-weight);
+}
+
+.beast-matrix > :is(thead, tbody) > tr > :is(th, td) {
+  text-align: start;
+  vertical-align: top;
+  padding: var(--space-3) min(2%, var(--space-4));
+  border-block-end: var(--divider-width) solid var(--border-basic-color-5);
+}
+
+.beast-matrix > thead > tr {
+  color: var(--color-primary-800);
+  background: var(--color-primary-50);
+}
+
+.beast-matrix--states > thead > tr > :first-child {
+  width: 26%;
+}
+.beast-matrix--states > thead > tr > :last-child {
+  color: var(--text-control-color);
+  background: var(--background-primary-color-1);
+}
+
+.beast-matrix--states > tbody > tr > :last-child {
+  color: var(--color-primary-800);
+  background: var(--background-basic-color-2);
+  border-inline-start: var(--space-1) solid var(--color-primary-200);
+}
+
+.beast-matrix--metrics > :is(thead, tbody) > tr > :not(:first-child) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.beast-matrix--metrics > tbody > tr > td {
+  color: var(--text-primary-color);
+  font-weight: var(--text-heading-6-font-weight);
+}
+
+@media print {
+  .beast-matrix > tbody > tr {
+    break-inside: avoid;
+  }
+  .beast-matrix--states > thead > tr > :last-child {
+    color: var(--text-primary-color);
+    background: transparent;
+  }
+}
