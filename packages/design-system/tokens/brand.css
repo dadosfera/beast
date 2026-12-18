@@ -1,0 +1,74 @@
+/* Brand surfaces: tokens for brand pieces (presentations, video, site heroes, covers, posts), not product UI.
+   Product UI stays flat ("No gradients in product UI", readme): do not import this file in styles.css.
+   Source: Dadosfera Unified DS v2.3.1 (Beast 2.0), Marketing, bundle of 2026-08-29
+   ("Regras de Geracao do DS Dadosfera", dadosfera/marketing-assets, src/design/11 Design System/).
+   Master SVGs of the nebulosas and the DF-* logo kit live in the Marketing Drive.
+
+   Vocabulary
+     .df-nebulosa-dark | .df-nebulosa-light | .df-nebulosa-gdt   full-bleed backgrounds (base + dot grid + 2 mood lights)
+     .df-tint                                                    DRB tint over a cover photo (+ dot grid)
+     .df-glass [.df-glass-hi]                                    glass card, dark backgrounds only
+   Rules
+     - Neutrals and shadows derive from DRB (rgba(13,0,59,a)), never pure black or pure gray; glows only on dark.
+     - No purple, violet, lavender or pink accents.
+     - The parent of a .df-glass must not have opacity or filter, or backdrop-filter stops working.
+     - Dot grid: 1px dots, 20px cell in UI and 40px on canvases of 1080px or more (set --df-dot-cell), layer opacity .45. */
+:root{
+  /* palette (DS v2.3.1 names; hex equal to Beast primary-500/900 and info-500 where they overlap) */
+  --df-meb:#1700a2;--df-meb-hover:#14008a;--df-meb-pressed:#0c0051;
+  --df-drb:#0d003b;
+  --df-lib:#3bbff0;--df-lib-40:#b1e5fa;
+  --df-grn:#4db04f;--df-org:#ff9900;--df-mag:#e00a69;
+  /* gradients */
+  --df-gdt-1:linear-gradient(135deg,var(--df-meb),var(--df-lib));
+  --df-gdt-2:linear-gradient(135deg,var(--df-lib),var(--df-drb));
+  --df-gdt-feature:linear-gradient(135deg,var(--df-drb),var(--df-meb) 50%,var(--df-lib));
+  /* shadows (DRB-derived) */
+  --df-shadow-card:0 4px 20px rgba(13,0,59,.07);
+  --df-shadow-glass:0 12px 40px rgba(13,0,59,.25),inset 0 1px 0 rgba(255,255,255,.1);
+  /* dot grid */
+  --df-dot-cell:20px;
+  --df-dots-dark:radial-gradient(rgba(255,255,255,.15) 1px,transparent 1.5px);
+  --df-dots-light:radial-gradient(#d0cad6 1px,transparent 1.5px);
+  /* glass */
+  --df-glass-bg:rgba(13,0,59,.35);
+  --df-glass-sheen:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+  --df-glass-border:1px solid rgba(255,255,255,.15);
+  --df-glass-blur:blur(20px);
+  --df-glass-radius:24px;
+}
+
+/* nebulosas */
+.df-nebulosa-dark,.df-nebulosa-light,.df-nebulosa-gdt,.df-tint{position:relative;isolation:isolate}
+.df-nebulosa-dark{background:
+  radial-gradient(560px 560px at 0% 0%,rgba(59,191,240,.25),transparent 70%),
+  radial-gradient(640px 640px at 100% 100%,rgba(23,0,162,.30),transparent 70%),
+  var(--df-drb);color:#fff}
+.df-nebulosa-light{background:
+  radial-gradient(560px 560px at 0% 0%,rgba(59,191,240,.15),transparent 70%),
+  radial-gradient(640px 640px at 100% 100%,rgba(23,0,162,.12),transparent 70%),
+  #fff;color:var(--df-drb)}
+.df-nebulosa-gdt{background:
+  radial-gradient(560px 560px at 0% 0%,rgba(59,191,240,.15),transparent 70%),
+  radial-gradient(640px 640px at 100% 100%,rgba(23,0,162,.12),transparent 70%),
+  var(--df-gdt-1);color:#fff}
+.df-nebulosa-dark::before,.df-nebulosa-gdt::before,.df-tint::before,.df-nebulosa-light::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.45;
+  background-image:var(--df-dots-dark);background-size:var(--df-dot-cell) var(--df-dot-cell)}
+.df-nebulosa-light::before{background-image:var(--df-dots-light)}
+
+/* DRB tint over a cover photo: put the photo as background-image of the element */
+.df-tint{background-size:cover;background-position:center;color:#fff}
+.df-tint::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:
+  linear-gradient(90deg,rgba(13,0,59,.84),rgba(13,0,59,.58) 52%,rgba(13,0,59,.38)),
+  radial-gradient(1100px 620px at 64% 18%,rgba(23,0,162,.55),transparent 70%)}
+
+/* glass card (dark backgrounds only) */
+.df-glass{border-radius:var(--df-glass-radius);color:#fff;
+  background:var(--df-glass-sheen),var(--df-glass-bg);border:var(--df-glass-border);box-shadow:var(--df-shadow-glass);
+  backdrop-filter:var(--df-glass-blur);-webkit-backdrop-filter:var(--df-glass-blur)}
+.df-glass-hi{background:linear-gradient(135deg,rgba(23,0,162,.62),rgba(59,191,240,.26));
+  border-color:rgba(59,191,240,.55);box-shadow:var(--df-shadow-glass),0 0 44px rgba(59,191,240,.3)}
+/* headings follow the surface color (base.css paints headings for light product UI) */
+.df-nebulosa-dark :is(h1,h2,h3,h4,h5,h6),.df-nebulosa-gdt :is(h1,h2,h3,h4,h5,h6),.df-tint :is(h1,h2,h3,h4,h5,h6),
+.df-glass :is(h1,h2,h3,h4,h5,h6){color:inherit}
