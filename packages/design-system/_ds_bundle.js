@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"BeastDadosferaDesignSystem_d7d0ae","components":[{"name":"Badge","sourcePath":"components/core/Badge.jsx"},{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"ButtonGroup","sourcePath":"components/core/ButtonGroup.jsx"},{"name":"Icon","sourcePath":"components/core/Icon.jsx"},{"name":"ProgressBar","sourcePath":"components/core/ProgressBar.jsx"},{"name":"Spinner","sourcePath":"components/core/Spinner.jsx"},{"name":"Tag","sourcePath":"components/core/Tag.jsx"},{"name":"TagList","sourcePath":"components/core/Tag.jsx"},{"name":"User","sourcePath":"components/core/User.jsx"},{"name":"Chat","sourcePath":"components/extra/Chat.jsx"},{"name":"ChatMessage","sourcePath":"components/extra/Chat.jsx"},{"name":"Pagination","sourcePath":"components/extra/Pagination.jsx"},{"name":"Search","sourcePath":"components/extra/Search.jsx"},{"name":"TreeGrid","sourcePath":"components/extra/TreeGrid.jsx"},{"name":"Autocomplete","sourcePath":"components/forms/Autocomplete.jsx"},{"name":"Calendar","sourcePath":"components/forms/Calendar.jsx"},{"name":"CalendarRange","sourcePath":"components/forms/Calendar.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"Datepicker","sourcePath":"components/forms/Datepicker.jsx"},{"name":"Rangepicker","sourcePath":"components/forms/Datepicker.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"Radio","sourcePath":"components/forms/Radio.jsx"},{"name":"RadioGroup","sourcePath":"components/forms/Radio.jsx"},{"name":"OptionList","sourcePath":"components/forms/Select.jsx"},{"name":"Select","sourcePath":"components/forms/Select.jsx"},{"name":"TimePicker","sourcePath":"components/forms/TimePicker.jsx"},{"name":"Toggle","sourcePath":"components/forms/Toggle.jsx"},{"name":"Accordion","sourcePath":"components/layout/Accordion.jsx"},{"name":"Actions","sourcePath":"components/layout/Actions.jsx"},{"name":"Card","sourcePath":"components/layout/Card.jsx"},{"name":"CardHeader","sourcePath":"components/layout/Card.jsx"},{"name":"CardBody","sourcePath":"components/layout/Card.jsx"},{"name":"CardFooter","sourcePath":"components/layout/Card.jsx"},{"name":"FlipCard","sourcePath":"components/layout/Card.jsx"},{"name":"RevealCard","sourcePath":"components/layout/Card.jsx"},{"name":"Layout","sourcePath":"components/layout/Layout.jsx"},{"name":"LayoutHeader","sourcePath":"components/layout/Layout.jsx"},{"name":"LayoutBody","sourcePath":"components/layout/Layout.jsx"},{"name":"LayoutColumn","sourcePath":"components/layout/Layout.jsx"},{"name":"LayoutFooter","sourcePath":"components/layout/Layout.jsx"},{"name":"List","sourcePath":"components/layout/List.jsx"},{"name":"ListItem","sourcePath":"components/layout/List.jsx"},{"name":"Menu","sourcePath":"components/layout/Menu.jsx"},{"name":"Sidebar","sourcePath":"components/layout/Sidebar.jsx"},{"name":"Stepper","sourcePath":"components/layout/Stepper.jsx"},{"name":"Tabset","sourcePath":"components/layout/Tabset.jsx"},{"name":"RouteTabset","sourcePath":"components/layout/Tabset.jsx"},{"name":"Deck","sourcePath":"components/motion/Deck.jsx"},{"name":"Slide","sourcePath":"components/motion/Deck.jsx"},{"name":"DeckNav","sourcePath":"components/motion/Deck.jsx"},{"name":"Reveal","sourcePath":"components/motion/Motion.jsx"},{"name":"Stagger","sourcePath":"components/motion/Motion.jsx"},{"name":"MotionStage","sourcePath":"components/motion/MotionStage.jsx"},{"name":"Scene","sourcePath":"components/motion/MotionStage.jsx"},{"name":"Alert","sourcePath":"components/overlays/Alert.jsx"},{"name":"ContextMenu","sourcePath":"components/overlays/ContextMenu.jsx"},{"name":"Dialog","sourcePath":"components/overlays/Dialog.jsx"},{"name":"Popover","sourcePath":"components/overlays/Popover.jsx"},{"name":"Toast","sourcePath":"components/overlays/Toast.jsx"},{"name":"ToastContainer","sourcePath":"components/overlays/Toast.jsx"},{"name":"Tooltip","sourcePath":"components/overlays/Tooltip.jsx"},{"name":"Window","sourcePath":"components/overlays/Window.jsx"}],"sourceHashes":{"assets/icons/custom-icons.js":"1bcb45c5d148","components/core/Badge.jsx":"aee73d644a5f","components/core/Button.jsx":"601c2c7fe999","components/core/ButtonGroup.jsx":"f18cd90dff19","components/core/Icon.jsx":"ed0e3503c9eb","components/core/ProgressBar.jsx":"c840c47cea6b","components/core/Spinner.jsx":"20c11d2c2c26","components/core/Tag.jsx":"d2b1f2098107","components/core/User.jsx":"2050468ba433","components/extra/Chat.jsx":"a9043ee81281","components/extra/Pagination.jsx":"1c06ba93b73e","components/extra/Search.jsx":"f176847c890c","components/extra/TreeGrid.jsx":"ebc5b5142090","components/forms/Autocomplete.jsx":"124acc91960a","components/forms/Calendar.jsx":"7414a4973334","components/forms/Checkbox.jsx":"4fef8b6a97b8","components/forms/Datepicker.jsx":"1bb158980db0","components/forms/Input.jsx":"0215878fa4c0","components/forms/Radio.jsx":"71b6b5373b47","components/forms/Select.jsx":"ef8b92be7f6e","components/forms/TimePicker.jsx":"23ac23f2611a","components/forms/Toggle.jsx":"19a6675786b2","components/layout/Accordion.jsx":"5c855cd93287","components/layout/Actions.jsx":"b4efd19fc714","components/layout/Card.jsx":"b97f2c11485d","components/layout/Layout.jsx":"61eadc7d5573","components/layout/List.jsx":"a6cf594844f0","components/layout/Menu.jsx":"e68c28cad564","components/layout/Sidebar.jsx":"bab5089f2162","components/layout/Stepper.jsx":"f4ddb8524a26","components/layout/Tabset.jsx":"303570ff1528","components/motion/Deck.jsx":"90a1e702acf8","components/motion/Motion.jsx":"516d486b387b","components/motion/MotionStage.jsx":"c3e06d43fe35","components/overlays/Alert.jsx":"e018f0fc32df","components/overlays/ContextMenu.jsx":"9c516ad64f25","components/overlays/Dialog.jsx":"13b0a3671bf7","components/overlays/Popover.jsx":"f176bb9e1e6d","components/overlays/Toast.jsx":"69045f564112","components/overlays/Tooltip.jsx":"8c487efbefc4","components/overlays/Window.jsx":"8491dbec2595","ui_kits/beast-docs/DocsPage.jsx":"0c5f4af0462a","ui_kits/beast-docs/Home.jsx":"b7860798bdf8","ui_kits/beast-docs/Shared.jsx":"b782cccaee0b","ui_kits/platform-shell/Shell.jsx":"214bdb31968a"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":4,"namespace":"BeastDadosferaDesignSystem_d7d0ae","components":[{"name":"Badge","sourcePath":"components/core/Badge.jsx"},{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"ButtonGroup","sourcePath":"components/core/ButtonGroup.jsx"},{"name":"Icon","sourcePath":"components/core/Icon.jsx"},{"name":"ProgressBar","sourcePath":"components/core/ProgressBar.jsx"},{"name":"Spinner","sourcePath":"components/core/Spinner.jsx"},{"name":"Tag","sourcePath":"components/core/Tag.jsx"},{"name":"TagList","sourcePath":"components/core/Tag.jsx"},{"name":"User","sourcePath":"components/core/User.jsx"},{"name":"Chat","sourcePath":"components/extra/Chat.jsx"},{"name":"ChatMessage","sourcePath":"components/extra/Chat.jsx"},{"name":"Pagination","sourcePath":"components/extra/Pagination.jsx"},{"name":"Search","sourcePath":"components/extra/Search.jsx"},{"name":"TreeGrid","sourcePath":"components/extra/TreeGrid.jsx"},{"name":"Autocomplete","sourcePath":"components/forms/Autocomplete.jsx"},{"name":"Calendar","sourcePath":"components/forms/Calendar.jsx"},{"name":"CalendarRange","sourcePath":"components/forms/Calendar.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"Datepicker","sourcePath":"components/forms/Datepicker.jsx"},{"name":"Rangepicker","sourcePath":"components/forms/Datepicker.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"Radio","sourcePath":"components/forms/Radio.jsx"},{"name":"RadioGroup","sourcePath":"components/forms/Radio.jsx"},{"name":"OptionList","sourcePath":"components/forms/Select.jsx"},{"name":"Select","sourcePath":"components/forms/Select.jsx"},{"name":"TimePicker","sourcePath":"components/forms/TimePicker.jsx"},{"name":"Toggle","sourcePath":"components/forms/Toggle.jsx"},{"name":"Accordion","sourcePath":"components/layout/Accordion.jsx"},{"name":"Actions","sourcePath":"components/layout/Actions.jsx"},{"name":"Card","sourcePath":"components/layout/Card.jsx"},{"name":"CardHeader","sourcePath":"components/layout/Card.jsx"},{"name":"CardBody","sourcePath":"components/layout/Card.jsx"},{"name":"CardFooter","sourcePath":"components/layout/Card.jsx"},{"name":"FlipCard","sourcePath":"components/layout/Card.jsx"},{"name":"RevealCard","sourcePath":"components/layout/Card.jsx"},{"name":"Layout","sourcePath":"components/layout/Layout.jsx"},{"name":"LayoutHeader","sourcePath":"components/layout/Layout.jsx"},{"name":"LayoutBody","sourcePath":"components/layout/Layout.jsx"},{"name":"LayoutColumn","sourcePath":"components/layout/Layout.jsx"},{"name":"LayoutFooter","sourcePath":"components/layout/Layout.jsx"},{"name":"List","sourcePath":"components/layout/List.jsx"},{"name":"ListItem","sourcePath":"components/layout/List.jsx"},{"name":"Menu","sourcePath":"components/layout/Menu.jsx"},{"name":"Sidebar","sourcePath":"components/layout/Sidebar.jsx"},{"name":"Stepper","sourcePath":"components/layout/Stepper.jsx"},{"name":"Tabset","sourcePath":"components/layout/Tabset.jsx"},{"name":"RouteTabset","sourcePath":"components/layout/Tabset.jsx"},{"name":"Deck","sourcePath":"components/motion/Deck.jsx"},{"name":"Slide","sourcePath":"components/motion/Deck.jsx"},{"name":"DeckNav","sourcePath":"components/motion/Deck.jsx"},{"name":"Reveal","sourcePath":"components/motion/Motion.jsx"},{"name":"Stagger","sourcePath":"components/motion/Motion.jsx"},{"name":"MotionStage","sourcePath":"components/motion/MotionStage.jsx"},{"name":"Scene","sourcePath":"components/motion/MotionStage.jsx"},{"name":"Alert","sourcePath":"components/overlays/Alert.jsx"},{"name":"ContextMenu","sourcePath":"components/overlays/ContextMenu.jsx"},{"name":"Dialog","sourcePath":"components/overlays/Dialog.jsx"},{"name":"Popover","sourcePath":"components/overlays/Popover.jsx"},{"name":"Toast","sourcePath":"components/overlays/Toast.jsx"},{"name":"ToastContainer","sourcePath":"components/overlays/Toast.jsx"},{"name":"Tooltip","sourcePath":"components/overlays/Tooltip.jsx"},{"name":"Window","sourcePath":"components/overlays/Window.jsx"},{"name":"ServiceStack","sourcePath":"components/presentation/Responsibilities.jsx"},{"name":"PartnerRoles","sourcePath":"components/presentation/Responsibilities.jsx"}],"sourceHashes":{"assets/icons/custom-icons.js":"1bcb45c5d148","components/core/Badge.jsx":"aee73d644a5f","components/core/Button.jsx":"601c2c7fe999","components/core/ButtonGroup.jsx":"f18cd90dff19","components/core/Icon.jsx":"ed0e3503c9eb","components/core/ProgressBar.jsx":"c840c47cea6b","components/core/Spinner.jsx":"20c11d2c2c26","components/core/Tag.jsx":"d2b1f2098107","components/core/User.jsx":"2050468ba433","components/extra/Chat.jsx":"a9043ee81281","components/extra/Pagination.jsx":"1c06ba93b73e","components/extra/Search.jsx":"f176847c890c","components/extra/TreeGrid.jsx":"ebc5b5142090","components/forms/Autocomplete.jsx":"124acc91960a","components/forms/Calendar.jsx":"7414a4973334","components/forms/Checkbox.jsx":"4fef8b6a97b8","components/forms/Datepicker.jsx":"1bb158980db0","components/forms/Input.jsx":"0215878fa4c0","components/forms/Radio.jsx":"71b6b5373b47","components/forms/Select.jsx":"ef8b92be7f6e","components/forms/TimePicker.jsx":"23ac23f2611a","components/forms/Toggle.jsx":"19a6675786b2","components/layout/Accordion.jsx":"5c855cd93287","components/layout/Actions.jsx":"b4efd19fc714","components/layout/Card.jsx":"b97f2c11485d","components/layout/Layout.jsx":"61eadc7d5573","components/layout/List.jsx":"a6cf594844f0","components/layout/Menu.jsx":"e68c28cad564","components/layout/Sidebar.jsx":"bab5089f2162","components/layout/Stepper.jsx":"f4ddb8524a26","components/layout/Tabset.jsx":"303570ff1528","components/motion/Deck.jsx":"90a1e702acf8","components/motion/Motion.jsx":"516d486b387b","components/motion/MotionStage.jsx":"c3e06d43fe35","components/overlays/Alert.jsx":"e018f0fc32df","components/overlays/ContextMenu.jsx":"9c516ad64f25","components/overlays/Dialog.jsx":"13b0a3671bf7","components/overlays/Popover.jsx":"f176bb9e1e6d","components/overlays/Toast.jsx":"69045f564112","components/overlays/Tooltip.jsx":"8c487efbefc4","components/overlays/Window.jsx":"8491dbec2595","components/presentation/Responsibilities.jsx":"f2664df8fb14","ui_kits/beast-docs/DocsPage.jsx":"0c5f4af0462a","ui_kits/beast-docs/Home.jsx":"b7860798bdf8","ui_kits/beast-docs/Shared.jsx":"b782cccaee0b","ui_kits/platform-shell/Shell.jsx":"214bdb31968a"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -5041,6 +5041,71 @@ function Window({
 Object.assign(__ds_scope, { Window });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/overlays/Window.jsx", error: String((e && e.message) || e) }); }
 
+// components/presentation/Responsibilities.jsx
+try { (() => {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+/** Separate application modules from supporting services and their optional functional equivalents. */
+function ServiceStack({
+  label,
+  modulesLabel,
+  servicesLabel,
+  equivalentLabel,
+  modules,
+  services,
+  className,
+  ...rest
+}) {
+  if (!modules.length && !services.length) return null;
+  return /*#__PURE__*/React.createElement("figure", _extends({}, rest, {
+    className: ['beast-stack', className].filter(Boolean).join(' ')
+  }), /*#__PURE__*/React.createElement("figcaption", null, label), modules.length > 0 && /*#__PURE__*/React.createElement("div", {
+    className: "beast-stack__layer"
+  }, /*#__PURE__*/React.createElement("strong", null, modulesLabel), /*#__PURE__*/React.createElement("ul", {
+    role: "list"
+  }, modules.map(({
+    id,
+    name
+  }) => /*#__PURE__*/React.createElement("li", {
+    key: id
+  }, name)))), services.length > 0 && /*#__PURE__*/React.createElement("div", {
+    className: "beast-stack__layer"
+  }, /*#__PURE__*/React.createElement("strong", null, servicesLabel), /*#__PURE__*/React.createElement("dl", null, services.map(({
+    id,
+    name,
+    purpose,
+    equivalent
+  }) => /*#__PURE__*/React.createElement("div", {
+    key: id
+  }, /*#__PURE__*/React.createElement("dt", null, name), /*#__PURE__*/React.createElement("dd", null, purpose), equivalent != null && /*#__PURE__*/React.createElement("dd", {
+    className: "beast-stack__reference"
+  }, /*#__PURE__*/React.createElement("strong", null, equivalentLabel), " ", equivalent))))));
+}
+
+/** Group each partner's role and deliverables under its own name. */
+function PartnerRoles({
+  label,
+  partners,
+  className,
+  ...rest
+}) {
+  if (!partners.length) return null;
+  return /*#__PURE__*/React.createElement("dl", _extends({}, rest, {
+    "aria-label": label,
+    className: ['beast-partners', className].filter(Boolean).join(' ')
+  }), partners.map(({
+    id,
+    name,
+    role,
+    responsibilities
+  }) => /*#__PURE__*/React.createElement("div", {
+    key: id
+  }, /*#__PURE__*/React.createElement("dt", null, name), /*#__PURE__*/React.createElement("dd", null, /*#__PURE__*/React.createElement("strong", null, role)), responsibilities.length > 0 && /*#__PURE__*/React.createElement("dd", null, /*#__PURE__*/React.createElement("ul", null, responsibilities.map(item => /*#__PURE__*/React.createElement("li", {
+    key: item.id
+  }, item.content)))))));
+}
+Object.assign(__ds_scope, { ServiceStack, PartnerRoles });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/presentation/Responsibilities.jsx", error: String((e && e.message) || e) }); }
+
 // ui_kits/beast-docs/DocsPage.jsx
 try { (() => {
 // Docs page: fixed header, 16rem sidebar with the Beast structure menu, content column of nb-cards (component demo + tabs), settings column (TOC). From docs/app/documentation + page.
@@ -6614,5 +6679,9 @@ __ds_ns.ToastContainer = __ds_scope.ToastContainer;
 __ds_ns.Tooltip = __ds_scope.Tooltip;
 
 __ds_ns.Window = __ds_scope.Window;
+
+__ds_ns.ServiceStack = __ds_scope.ServiceStack;
+
+__ds_ns.PartnerRoles = __ds_scope.PartnerRoles;
 
 })();

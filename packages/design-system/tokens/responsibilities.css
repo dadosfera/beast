@@ -1,0 +1,90 @@
+.beast-stack,
+.beast-partners {
+  margin: 0;
+  color: var(--text-basic-color);
+  font-size: var(--text-paragraph-2-font-size);
+  line-height: var(--text-paragraph-2-line-height);
+  overflow-wrap: anywhere;
+}
+
+.beast-stack > figcaption,
+.beast-partners > div > dt {
+  color: var(--text-primary-color);
+  font-size: var(--text-heading-6-font-size);
+  font-weight: var(--text-heading-6-font-weight);
+  line-height: var(--text-heading-6-line-height);
+  margin-block-end: var(--space-2);
+}
+
+.beast-stack__layer {
+  padding: var(--space-4);
+  background: var(--background-basic-color-2);
+  border-inline-start: var(--space-1) solid var(--color-primary-200);
+}
+
+.beast-stack__layer + .beast-stack__layer {
+  margin-block-start: var(--space-1);
+  border-inline-start-color: var(--color-primary-default);
+}
+
+.beast-stack__layer > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+}
+
+.beast-stack__layer > ul > li {
+  padding: var(--space-1) var(--space-3);
+  color: var(--color-primary-800);
+  background: var(--color-primary-50);
+  border-radius: var(--border-radius);
+}
+
+.beast-stack__layer > dl,
+.beast-partners {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-3);
+}
+
+.beast-stack__layer > dl {
+  margin: var(--space-2) 0 0;
+}
+.beast-stack__layer > dl > div,
+.beast-partners > div {
+  background: var(--background-basic-color-1);
+  border: var(--divider-width) solid var(--border-basic-color-5);
+  border-radius: var(--border-radius-large);
+  padding: var(--space-3);
+  break-inside: avoid;
+}
+
+.beast-stack__layer > dl > div > dt {
+  color: var(--text-primary-color);
+  font-weight: var(--text-heading-6-font-weight);
+}
+
+.beast-stack__layer > dl > div > dd,
+.beast-partners > div > dd {
+  margin: var(--space-1) 0 0;
+}
+
+.beast-stack__reference {
+  padding-block-start: var(--space-2);
+  border-block-start: var(--divider-width) solid var(--border-basic-color-4);
+}
+
+.beast-stack__reference > strong {
+  display: block;
+}
+.beast-partners > div {
+  border-block-start: var(--space-1) solid var(--color-secondary-600);
+}
+.beast-partners > div > dd > ul {
+  margin: var(--space-2) 0 0;
+  padding-inline-start: var(--space-4);
+  list-style: disc;
+}
