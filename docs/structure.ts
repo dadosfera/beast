@@ -66,6 +66,17 @@ export const structure = [
       },
       {
         type: 'page',
+        name: 'Timers de apresentação',
+        children: [
+          {
+            type: 'block',
+            block: 'markdown',
+            source: 'design-system/presentation-timers.md',
+          },
+        ],
+      },
+      {
+        type: 'page',
         name: 'Recursos',
         children: [
           {
