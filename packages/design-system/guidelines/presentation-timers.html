@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timers de apresentação · Beast</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../presentation/timers.css">
+  <style>
+    body { margin: 0; color: var(--color-primary-900); font-family: var(--font-family-primary, Quicksand), sans-serif; }
+    main { max-width: 70rem; margin: 0 auto; padding: var(--space-4, 1rem); }
+    header, nav { display: flex; align-items: center; gap: var(--space-4, 1rem); flex-wrap: wrap; }
+    header { justify-content: space-between; }
+    details { margin-block: 1rem; }
+    summary, label, button { cursor: pointer; }
+    label { display: block; margin-block: .75rem; }
+    article { border: 1px solid var(--color-primary-100); border-radius: var(--border-radius-large, .5rem); overflow: hidden; }
+    section { padding: 1rem; min-height: 15rem; background: var(--color-secondary-50); }
+    #round { margin-inline-start: auto; }
+    nav { margin-block: 1rem; }
+    nav button { border: 0; font: inherit; color: white; padding: .5rem 1rem; background: var(--color-primary-500); border-radius: var(--border-radius); }
+    nav button:focus-visible, summary:focus-visible { outline: 2px solid var(--color-primary-500); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Timers de apresentação</h1>
+      <details>
+        <summary>Configurações</summary>
+        <label><input type="checkbox" id="mode" role="switch"> Timer avançado</label>
+      </details>
+    </header>
+    <article>
+      <section>
+        <div id="round"></div>
+        <h2 id="heading"></h2>
+        <p id="hint"></p>
+      </section>
+      <div id="panel" hidden></div>
+    </article>
+    <nav aria-label="Ensaio">
+      <button type="button" id="previous">Anterior</button>
+      <button type="button" id="next">Próximo</button>
+      <button type="button" id="visibility">Ocultar timers</button>
+      <button type="button" id="restart">Reiniciar ensaio</button>
+    </nav>
+    <p>Os tempos mostram o uso e a meta do slide e da apresentação. O sinal de mais indica o acréscimo.</p>
+    <p>Abra as configurações para alternar entre o círculo e o painel. A troca preserva o tempo.</p>
+  </main>
+  <script src="../presentation/timers.js"></script>
+  <script>
+    (function () {
+      const { createClock, SlideTimer, TimerPanel, format } = window.BeastPresentationTimers;
+      const byId = id => document.getElementById(id);
+      const clock = createClock();
+      const round = byId('round'), panel = byId('panel'), mode = byId('mode');
+      const paintRound = SlideTimer(round);
+      const paintPanel = TimerPanel(panel, {
+        onPause: value => paint(clock.setPaused(value)),
+        onReset: () => paint(clock.reset())
+      });
+      const slides = [
+        { title: 'Abertura', seconds: 0 },
+        { title: 'Proposta', seconds: 30 },
+        { title: 'Demonstração', seconds: 60 },
+        { title: 'Decisão', seconds: 15 }
+      ];
+      const duration = (sum, slide) => sum + slide.seconds;
+      let index = 1;
+      let visible = true;
+      function paint(state) {
+        paintRound(state);
+        paintPanel(state);
+        round.hidden = !visible || mode.checked || !state.slide.limit;
+        panel.hidden = !visible || !mode.checked;
+      }
+      function show(next) {
+        index = (next + slides.length) % slides.length;
+        const slide = slides[index];
+        byId('heading').textContent = slide.title;
+        byId('hint').textContent = slide.seconds ? 'Tempo previsto de ' + format(slide.seconds) :
+          'A contagem começa ao entrar em um slide com tempo previsto.';
+        paint(clock.enter({
+          id: index,
+          slideSeconds: slide.seconds,
+          totalSeconds: slides.reduce(duration, 0),
+          plannedStart: slides.slice(0, index).reduce(duration, 9 * 3600)
+        }));
+      }
+      mode.onchange = () => paint(clock.read());
+      byId('previous').onclick = () => show(index - 1);
+      byId('next').onclick = () => show(index + 1);
+      byId('visibility').onclick = event => {
+        visible = !visible;
+        event.currentTarget.textContent = visible ? 'Ocultar timers' : 'Mostrar timers';
+        paint(clock.read());
+      };
+      byId('restart').onclick = () => {
+        clock.reset();
+        clock.setPaused(false);
+        show(1);
+      };
+      show(index);
+      setInterval(() => paint(clock.read()), 500);
+    })();
+  </script>
+</body>
+</html>
