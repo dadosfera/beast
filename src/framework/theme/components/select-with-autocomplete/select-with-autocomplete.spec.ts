@@ -1257,7 +1257,7 @@ describe('NbSelect - dynamic options', () => {
         <nb-select-with-autocomplete
           [(ngModel)]="selectedValue"
           [withOptionSearch]="true"
-          (optionSearchChange)="filterValue = $event"
+          (optionsAutocompleteInputChange)="filterValue = $event"
           (selectOpen)="isOpened = true"
           (selectClose)="isOpened = false"
         >

@@ -3,7 +3,7 @@ import { BrowserModule, REMOVE_STYLES_ON_COMPONENT_DESTROY } from '@angular/plat
 
 import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { NbThemeModule } from '@beast/theme';
+import { NbButtonModule, NbThemeModule } from '@beast/theme';
 import { NbAuthModule } from '@beast/auth';
 import { NbSecurityModule } from '@beast/security';
 import { NbMomentDateModule } from '@beast/moment';
@@ -16,6 +16,7 @@ import { NbEvaIconsModule } from '@beast/eva-icons';
     BrowserModule,
     BrowserAnimationsModule,
     NbThemeModule.forRoot({ name: 'default' }),
+    NbButtonModule,
     NbAuthModule.forRoot(),
     NbSecurityModule.forRoot(),
     NbMomentDateModule,

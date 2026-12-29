@@ -184,7 +184,8 @@
           "builder": "@angular-devkit/build-angular:application",
           "options": {
             "outputPath": {
-              "base": "dist/docs"
+              "base": "dist/docs",
+              "browser": ""
             },
             "index": "docs/index.html",
             "polyfills": ["docs/polyfills.ts"],

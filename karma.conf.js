@@ -49,7 +49,11 @@ module.exports = function (config) {
   };
 
   if (process.env.CI) {
-    config.browserStack = {
+    configuration.singleRun = true;
+  }
+
+  if (process.env.BROWSERSTACK_USERNAME && process.env.BROWSERSTACK_ACCESS_KEY) {
+    configuration.browserStack = {
       startTunnel: false,
       build: process.env.BROWSERSTACK_BUILD_NAME,
       project: process.env.BROWSERSTACK_PROJECT_NAME,

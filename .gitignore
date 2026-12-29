@@ -64,3 +64,6 @@ local.log
 
 # Design-system bundle generator.
 /tools/design-system-bundle/node_modules/
+
+/packages-smoke/playwright-report/
+/packages-smoke/test-results/
