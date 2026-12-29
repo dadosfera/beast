@@ -55,12 +55,34 @@ export const structure = [
       },
       {
         type: 'page',
+        name: 'Movimento',
+        children: [
+          {
+            type: 'block',
+            block: 'markdown',
+            source: 'design-system/motion.md',
+          },
+        ],
+      },
+      {
+        type: 'page',
         name: 'Recursos',
         children: [
           {
             type: 'block',
             block: 'markdown',
             source: 'design-system/resources.md',
+          },
+        ],
+      },
+      {
+        type: 'page',
+        name: 'Governança da marca',
+        children: [
+          {
+            type: 'block',
+            block: 'markdown',
+            source: 'design-system/brand-governance.md',
           },
         ],
       },
